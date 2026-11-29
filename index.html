@@ -718,7 +718,7 @@ function fcNext(good){const k=FC.list[FC.i];markWord(k,good);
 
 /* ================= GRAMMAR ================= */
 let LQ={};
-function vGrammar(arg){const l=LESSONS.find(x=>x.id===arg);
+function vGrammar(arg){const l=LESSONS.find(x=>x.id===arg);if(l&&LQ.__id!==l.id){LQ={};Object.defineProperty(LQ,"__id",{value:l.id,enumerable:false})}
   if(!l){LQ={};return `<section class="stack"><div class="row" style="justify-content:space-between"><h1>Bài giảng ngữ pháp</h1>${levelSeg()}</div>
    <p class="muted">Mỗi bài 5 phút: xem tranh, đọc quy tắc tiếng Việt, nghe ví dụ, rồi làm 4 câu kiểm tra nhanh.</p>
    <div class="grid">${LESSONS.filter(x=>x.lv===UI.level).map(x=>`<button class="topic" data-go="grammar-${x.id}"><span class="lvl ${x.lv}">${x.lv==="M"?"Movers":"Flyers"}</span><span style="font-size:1.5rem">${x.scene}</span><b>${esc(x.title)}</b><span class="small muted">${x.vi}</span>${P.lessons[x.id]?`<span class="small" style="color:var(--leaf);font-weight:800">✓ Đã qua (${P.lessons[x.id]}/4)</span>`:""}</button>`).join("")}</div></section>`}
@@ -936,7 +936,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
   if(d.lq){const [id,i,j]=d.lq.split("|");const l=LESSONS.find(x=>x.id===id);LQ[i]=Number(j);
     if(Object.keys(LQ).length===4){const sc=l.quiz.filter((q,k)=>LQ[k]===q[2]).length;const prev=P.lessons[id]||0;P.lessons[id]=Math.max(prev,sc);day().rev+=2;if(sc>prev)addStars(sc-prev,"Bài ngữ pháp");else save()}render();return}
   if(d.hunt!=null){const q=G.qs[G.i];G.ans=Number(d.hunt);const ok=q.opts[G.ans].key===q.w.key;if(ok)G.ok++;if(P.words[q.w.key])markWord(q.w.key,ok);speak(q.w.w);render();return}
-  if(d.tile!=null){const t=G.tiles[Number(d.tile)];const w=G.qs[G.i].w;if(t.used||G.typed.length>=w.w.length)return;t.used=true;G.typed.push(t);render();return}
+  if(d.tile!=null){const t=G.tiles[Number(d.tile)];const w=G.qs[G.i];if(t.used||G.typed.length>=w.w.length)return;t.used=true;G.typed.push(t);render();return}
   if(d.mem!=null){if(G.lock)return;const i=Number(d.mem);const c=G.cards[i];if(c.up||c.got)return;c.up=true;G.open.push(i);
     if(G.open.length===2){G.moves++;const [a,b]=G.open.map(x=>G.cards[x]);if(a.k===b.k){a.got=b.got=true;G.open=[];speak(WMAP[a.k].w);render()}
       else{G.lock=true;render();setTimeout(()=>{a.up=b.up=false;G.open=[];G.lock=false;render()},900)}}else render();return}
@@ -947,10 +947,10 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
   if(a==="flip"){FC.flip=!FC.flip;if(FC.flip)speak(WMAP[FC.list[FC.i]].w);render()}
   else if(a==="fc-yes")fcNext(true);else if(a==="fc-no")fcNext(false);
   else if(a==="fc-again"){FC.i=0;FC.flip=false;render()}
-  else if(a==="lq-reset"){LQ={};render()}
+  else if(a==="lq-reset"){const id=LQ.__id;LQ={};Object.defineProperty(LQ,"__id",{value:id,enumerable:false});render()}
   else if(a==="hunt-next"){G.i++;G.ans=null;render()}
   else if(a==="spell-back"){const t=G.typed.pop();if(t)t.used=false;render()}
-  else if(a==="spell-check"){const w=G.qs[G.i].w;const ok=G.typed.map(t=>t.c).join("")===w.w;G.res=ok?"ok":"no";if(ok)G.ok++;if(P.words[w.key])markWord(w.key,ok);speak(w.w);render()}
+  else if(a==="spell-check"){const w=G.qs[G.i];const ok=G.typed.map(t=>t.c).join("")===w.w;G.res=ok?"ok":"no";if(ok)G.ok++;if(P.words[w.key])markWord(w.key,ok);speak(w.w);render()}
   else if(a==="spell-next"){G.i++;G.typed=[];G.tiles=null;G.res=null;render()}
   else if(a==="g-again"){const k=G.kind;G=null;G=({hunt:newHunt,spell:newSpell,memory:newMem})[k]();render()}
   else if(a==="submit-test"){const unanswered=T.test.parts.reduce((n,part,p)=>n+itemsOf(part).filter(({i})=>T.ans[qid(p,i)]==null||T.ans[qid(p,i)]==="").length,0);
