@@ -34,6 +34,13 @@
   --sun:#FFC94D; --sun-ink:#3A2600; --coral:#FF7E70; --leaf:#38C784; --sea:#5B9BFF; --grape:#9B83F2;
   --ok-bg:#163D2E; --bad-bg:#4A1F22; --shadow:#0A1124; color-scheme:dark}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+main,header.top,.card,.stack,.row,.grid,.opts,.islands{max-width:100%}
+main>*,.grid>*,.opts>*,.islands>*,.stack>*{min-width:0}
+.card,.q,.passage,.msg,.opt,.topic,.island{overflow-wrap:anywhere;word-break:break-word}
+input.txt,select.txt,textarea.txt{width:100%;max-width:100%}
+.compose textarea.txt{width:auto}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
