@@ -1,0 +1,16 @@
+{
+  "name": "Nấm's English Quest",
+  "short_name": "Nấm English",
+  "description": "Học và ôn thi Cambridge Movers/Flyers cho Nấm",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EEF5FB",
+  "theme_color": "#2F7BEA",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
