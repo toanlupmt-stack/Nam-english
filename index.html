@@ -99,6 +99,7 @@ main{max-width:980px;margin:12px auto 0;display:grid;gap:18px}
 .bar i{display:block;height:100%;background:var(--leaf);border-radius:999px}
 .lvl{font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--sun);color:var(--sun-ink);justify-self:start}
 .lvl.F{background:var(--grape);color:#fff}
+.lvl.S{background:var(--leaf);color:#fff}
 
 /* topics + flashcards */
 .topic{display:grid;gap:4px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px;cursor:pointer;box-shadow:0 4px 0 var(--shadow)}
@@ -326,6 +327,19 @@ tomorrow|ngày mai|⏩|Tomorrow is Saturday!
 weekend|cuối tuần|🎉|What did you do at the weekend?
 once|một lần|1️⃣|I go swimming once a week.
 twice|hai lần|2️⃣|I've been to Ha Long Bay twice.`)},
+{id:"home",lv:"M",name:"Home & family",vi:"Nhà và gia đình",em:"🏠",words:parseWords(`
+upstairs|ở tầng trên|⬆️|My bedroom is upstairs.
+downstairs|ở tầng dưới|⬇️|The kitchen is downstairs.
+balcony|ban công|🏢🌼|There are lots of flowers on our balcony.
+roof|mái nhà|🏠|There's a cat on the roof!
+shower|vòi hoa sen (tắm)|🚿|I have a shower every evening.
+blanket|cái chăn|🛌|It's cold tonight. I need a blanket.
+floor|tầng (của tòa nhà); sàn nhà|🏬|We live on the fifth floor.
+aunt|cô, dì, bác gái|👩|My aunt is my mum's sister.
+uncle|chú, cậu, bác trai|👨|My uncle lives in Da Nang.
+cousin|anh chị em họ|👫|My cousin and I play football together.
+grandson|cháu trai (của ông bà)|👴👦|Grandpa says I'm his favourite grandson.
+granddaughter|cháu gái (của ông bà)|👵👧|Grandma has got two granddaughters.`)},
 {id:"jobs",lv:"F",name:"Jobs",vi:"Nghề nghiệp",em:"👷",words:parseWords(`
 astronaut|phi hành gia|🧑‍🚀|An astronaut travels into space.
 dentist|nha sĩ|🪥|The dentist looks after your teeth.
@@ -397,6 +411,12 @@ const ALLW=TOPICS.flatMap(t=>t.words);
 const WMAP=Object.fromEntries(ALLW.map(w=>[w.key,w]));
 
 const LESSONS=[
+{id:"thereis",lv:"M",title:"There's a cat on the roof!",vi:"There is / There are và have got / has got",scene:"🏠 🐱 🌳🌳",
+ rules:["<mark>There is</mark> (There's) + một vật: <b>There's</b> a cat on the roof.<br><mark>There are</mark> + nhiều vật: <b>There are</b> two trees in the garden.",
+ "Hỏi: <i>Is there</i> a shower? → Yes, there is. / No, there isn't. <i>Are there</i> any books? → Yes, there are. / No, there aren't. Hỏi số lượng: <i>How many</i> chairs <b>are there</b>?",
+ "<mark>have got / has got</mark> = có (của mình). I, you, we, they <b>have got</b>; he, she, it <b>has got</b>. Phủ định: haven't got / hasn't got. Hỏi: <i>Has</i> your aunt <i>got</i> a dog?"],
+ ex:[["There's a blanket on my bed.","Có một cái chăn trên giường con."],["There are three bedrooms upstairs.","Có ba phòng ngủ ở tầng trên."],["My aunt has got a big balcony.","Cô của con có một ban công lớn."]],
+ quiz:[["There ___ two cats on the roof.",["is","are","has"],1],["___ there a shower in the bathroom? Yes, there is.",["Is","Are","Has"],0],["My uncle ___ got a red car.",["have","has","is"],1],["How many chairs ___ in the kitchen?",["there are","are there","is there"],1]]},
 {id:"compare",lv:"M",title:"Bigger, the biggest!",vi:"So sánh hơn và so sánh nhất",scene:"🐭 &lt; 🐶 &lt; 🐘",
  rules:["Từ ngắn: thêm <mark>-er</mark> để so sánh hơn, <mark>the …-est</mark> để so sánh nhất. <br>tall → tall<b>er</b> → the tall<b>est</b>; big → big<b>ger</b> → the big<b>gest</b>",
  "Từ dài: dùng <mark>more</mark> / <mark>the most</mark>: beautiful → more beautiful → the most beautiful",
@@ -467,6 +487,43 @@ const LESSONS=[
 
 /* Mock tests. L = Listening, RW = Reading & Writing */
 const TESTS=[
+{id:"starters1",lv:"S",name:"Starters – Đề chẩn đoán (khởi động)",time:"khoảng 30 phút",parts:[
+ {skill:"L",title:"Listening 1 – Nghe và chọn tranh đúng",help:"Bấm 🔊 để nghe (nghe được 2 lần). Chọn bức tranh đúng.",type:"pick",items:[
+  {say:"Boy: Mum, where's my ball?\nWoman: It's under the bed, Tom.",q:"Where is Tom's ball?",opts:["🛏️ under the bed","🛋️ on the sofa","🚪 behind the door"],a:0},
+  {say:"Girl: What's your favourite fruit, Dad?\nMan: I love bananas. They're long and yellow!",q:"What is Dad's favourite fruit?",opts:["🍎 apples","🍌 bananas","🍊 oranges"],a:1},
+  {say:"Man: How many birds can you see in the tree, Lucy?\nGirl: One, two, three. I can see three birds!",q:"How many birds are in the tree?",opts:["🐦 two","🐦 three","🐦 four"],a:1},
+  {say:"Woman: What's your brother doing, Anna?\nGirl: He's playing the guitar in his bedroom.",q:"What is Anna's brother doing?",opts:["⚽ playing football","🎸 playing the guitar","📺 watching TV"],a:1},
+  {say:"Boy: Can your cat swim, Grandma?\nGrandma: No, it can't! But it can climb trees.",q:"What can Grandma's cat do?",opts:["🏊 swim","🌳 climb trees","🚲 ride a bike"],a:1}]},
+ {skill:"L",title:"Listening 2 – Nghe và viết",help:"Nghe rồi viết tên hoặc số. Tên sẽ được đánh vần.",type:"write",items:[
+  {say:"Woman: What's your name?\nBoy: My name's Sam. S. A. M.",q:"Name: ____",ans:["sam"]},
+  {say:"Woman: How old are you, Sam?\nBoy: I'm eight.",q:"Age: ____",ans:["8","eight"]},
+  {say:"Woman: What's your sister's name?\nBoy: Her name's Kim. K. I. M.",q:"Sister's name: ____",ans:["kim"]},
+  {say:"Woman: How many pets have you got?\nBoy: I've got four pets. Two fish and two rabbits.",q:"Number of pets: ____",ans:["4","four"]},
+  {say:"Woman: Where do you live?\nBoy: In Lake Street. That's L. A. K. E.",q:"____ Street",ans:["lake"]}]},
+ {skill:"RW",title:"Reading 1 – Nhìn tranh, đọc câu: Yes hay No?",help:"Câu đúng với tranh thì chọn Yes, sai thì chọn No.",type:"pick",items:[
+  {q:"🐶⚽  The dog has got a ball.",opts:["✅ Yes","❌ No"],a:0},
+  {q:"🍎🍎🍎  There are four apples.",opts:["✅ Yes","❌ No"],a:1},
+  {q:"👧📖  The girl is reading a book.",opts:["✅ Yes","❌ No"],a:0},
+  {q:"🐘  This animal is very small.",opts:["✅ Yes","❌ No"],a:1},
+  {q:"👦🚲  The boy is riding a bike.",opts:["✅ Yes","❌ No"],a:0}]},
+ {skill:"RW",title:"Reading 2 – Sắp xếp chữ cái thành từ",help:"Nhìn hình, sắp xếp lại các chữ cái rồi viết từ đúng.",type:"write",items:[
+  {q:"🐭  s – u – o – m – e",ans:["mouse"]},
+  {q:"🚂  n – i – a – r – t",ans:["train"]},
+  {q:"🍎  p – e – l – a – p",ans:["apple"]},
+  {q:"🛋️  a – f – o – s",ans:["sofa"]},
+  {q:"🐔  n – k – c – i – e – h – c",ans:["chicken"]}]},
+ {skill:"RW",title:"Reading 3 – Đọc truyện, điền từ",help:"Chọn từ đúng cho mỗi chỗ trống. Có 2 từ thừa.",type:"story",
+  text:"My name is Mai. I live in a big (1) ____ with my mum, my dad and my baby brother. In our garden, there are two (2) ____ and lots of flowers. My brother likes playing with his blue (3) ____ . Our cat sleeps on the (4) ____ in the living room. Every evening, Dad reads me a (5) ____ .",
+  bank:["house","trees","ball","sofa","story","milk","school"],items:[{a:"house"},{a:"trees"},{a:"ball"},{a:"sofa"},{a:"story"}],
+  extra:{q:"(6) Chọn tên hay nhất cho câu chuyện:",opts:["Mai's home","Mai's school","A day at the beach"],a:0}},
+ {skill:"RW",title:"Reading 4 – Đọc và viết (1 từ)",help:"Đọc đoạn văn, viết 1 từ vào chỗ trống.",type:"read",
+  text:"Look at Ben's bedroom! There's a big bed next to the window. Ben has got a brown teddy bear on his bed. There are three robots on the bookcase. Ben's favourite toy is his green kite. His dog, Spot, likes sleeping under the desk.",
+  items:[{q:"The bed is next to the ____ .",ans:["window"]},
+  {q:"Ben's teddy bear is ____ .",ans:["brown"]},
+  {q:"There are ____ robots on the bookcase.",ans:["three","3"]},
+  {q:"Ben's favourite toy is a green ____ .",ans:["kite"]},
+  {q:"Spot sleeps under the ____ .",ans:["desk"]}]}],
+ writing:{scene:"🏠 🛏️ 🧸 📚 🐱",task:"Viết 2 câu tiếng Anh về phòng ngủ của con (ví dụ: There is a bed in my room. I have got a teddy bear.)."}},
 {id:"movers1",lv:"M",name:"Movers – Đề thi thử 1",time:"khoảng 40 phút",parts:[
  {skill:"L",title:"Listening 1 – Nghe và chọn tranh đúng",help:"Bấm 🔊 để nghe (nghe được 2 lần). Chọn bức tranh đúng.",type:"pick",items:[
   {say:"Girl: Mum, what's the matter with Tom?\nWoman: He's got a toothache. He ate too many sweets.",q:"What's the matter with Tom?",opts:["🤒 fever","🦷 toothache","🤧 cold"],a:1},
@@ -545,6 +602,7 @@ const TESTS=[
  writing:{scene:"🏖️✈️🏰🎒📷",task:"Viết 3 đến 4 câu về kỳ nghỉ đáng nhớ nhất của con: con đã đi đâu, với ai, làm gì, cảm thấy thế nào."}}
 ];
 
+const LVL={S:["PRE A1 STARTERS","STARTERS","Pre A1 Starters"],M:["A1 MOVERS","MOVERS","A1 Movers"],F:["A2 FLYERS","FLYERS","A2 Flyers"]};
 /* ================= STATE ================= */
 const LSKEY="muc-quest-v1";
 let P=freshP();
@@ -811,7 +869,7 @@ function vTests(arg){const test=TESTS.find(x=>x.id===arg);
   return `<section class="stack"><h1>Thi thử kiểu Cambridge</h1>
   <p class="muted">Đề do cô soạn theo đúng cấu trúc từng phần của bài thi Cambridge Young Learners (Listening, Reading &amp; Writing). Kết quả tính bằng <b>khiên 🛡️</b> giống chứng chỉ thật: tối đa 5 khiên mỗi kỹ năng.</p>
   <div class="grid">${TESTS.map(t=>{const h=P.tests.filter(x=>x.id===t.id);const last=h[h.length-1];
-   return `<div class="card pop stack"><span class="lvl ${t.lv}">${t.lv==="M"?"A1 MOVERS":"A2 FLYERS"}</span><h3>${t.name}</h3><p class="small muted">${t.parts.length} phần + 1 bài viết · ${t.time}</p>
+   return `<div class="card pop stack"><span class="lvl ${t.lv}">${LVL[t.lv][0]}</span><h3>${t.name}</h3><p class="small muted">${t.parts.length} phần + 1 bài viết · ${t.time}</p>
    ${last?`<p class="small">Lần gần nhất: Nghe ${shieldHTML(shieldsOf(...last.L))}<br>Đọc-Viết ${shieldHTML(shieldsOf(...last.RW))}</p>`:""}<button class="btn sun" data-go="tests-${t.id}">${last?"Làm lại":"Bắt đầu"}</button></div>`}).join("")}
    <div class="card pop stack"><span class="lvl">LUYỆN NHANH</span><h3>Đề ngẫu nhiên 10 câu</h3><p class="small muted">Mỗi lần một đề mới từ kho từ vựng ${UI.level==="M"?"Movers":"Flyers"}. Khoảng 5 phút.</p>${levelSeg()}<button class="btn" data-go="tests-quick">Tạo đề</button></div></div>
   <section class="card prose"><h3>Mẹo làm bài của cô Sunny</h3><ul><li>Listening: đọc câu hỏi <b>trước</b> khi bấm nghe, đoán xem cần nghe từ gì.</li><li>Tên người luôn được đánh vần. Viết đúng chính tả là được điểm.</li><li>Reading: luôn có từ thừa. Gạch bỏ từ đã dùng trong đầu.</li><li>Làm xong, đọc lại một lượt chữ cái đầu và dấu số nhiều -s.</li></ul></section></section>`}
@@ -828,7 +886,7 @@ function isRight(part,it,v,extra){if(v==null||v==="")return false;
   if(extra||part.type==="pick"||part.type==="cloze")return Number(v)===it.a;
   if(part.type==="bank"||part.type==="story")return v===it.a;
   return it.ans.some(a=>norm(a)===norm(v))}
-function testView(){const t=T.test;let html=`<section class="stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#tests">◀ Danh sách đề</a><span class="lvl ${t.lv}">${t.lv==="M"?"MOVERS":"FLYERS"}</span></div><h1>${esc(t.name)}</h1>`;
+function testView(){const t=T.test;let html=`<section class="stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#tests">◀ Danh sách đề</a><span class="lvl ${t.lv}">${LVL[t.lv][1]}</span></div><h1>${esc(t.name)}</h1>`;
   if(T.done)html+=resultCard();
   t.parts.forEach((part,p)=>{html+=`<section class="card"><div class="part ${part.skill==="RW"?"rw":""}"><div><span class="eyebrow">${part.skill==="L"?"Listening":"Reading &amp; Writing"}</span><h2>${esc(part.title)}</h2><p class="muted small">${esc(part.help)}</p></div>`;
     if(part.bank)html+=`<div class="bank">${part.bank.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`;
@@ -922,7 +980,7 @@ function takeInput(){const i=$("#chatIn");const v=i?i.value:"";if(i)i.value="";D
 async function gradeWriting(){const t=T.test;const txt=($("#wr-"+t.id)||{}).value||"";T.writing=txt;const out=$("#wr-out");
   if(txt.trim().split(/\s+/).length<4){toast("Con viết thêm vài từ nữa nhé!");return}
   out.hidden=false;out.textContent="Cô đang đọc bài của con…";
-  try{const r=await SAMPLE(`You are Miss Sunny, a kind Cambridge YLE teacher. Mark this ${t.lv==="M"?"A1 Movers":"A2 Flyers"} writing by a 9-year-old Vietnamese boy.
+  try{const r=await SAMPLE(`You are Miss Sunny, a kind Cambridge YLE teacher. Mark this ${LVL[t.lv][2]} writing by a 9-year-old Vietnamese boy.
 Task: ${t.writing.task} Picture: ${t.writing.scene}
 His text: """${txt.slice(0,1200)}"""
 Reply in plain text, mostly Vietnamese, under 120 words:
@@ -947,7 +1005,7 @@ function vParents(){const M=lvStats("M"),F=lvStats("F");const learned=Object.key
     <line x1="10" y1="100" x2="340" y2="100" stroke="var(--line)" stroke-width="2"/>
     ${last7.map((d,i)=>{const h=Math.round(d.s/mx*80);const x=18+i*46;return `<rect x="${x}" y="${100-h}" width="30" height="${h}" rx="6" fill="${d.k===todayKey()?"var(--sun)":"var(--sea)"}"/><text x="${x+15}" y="118" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Nunito,sans-serif">${d.lab}</text>${d.s?`<text x="${x+15}" y="${94-h}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" font-family="Nunito,sans-serif">${d.s}</text>`:""}`}).join("")}
    </svg></section>
-  <section class="card stack"><h3>Kết quả thi thử</h3>${P.tests.length?`<div class="tbl"><table class="forms"><tr><th>Ngày</th><th>Đề</th><th>Listening</th><th>Reading &amp; Writing</th></tr>${P.tests.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${t.L[0]}/${t.L[1]} · ${shieldsOf(...t.L)}🛡️</td><td>${t.RW[0]}/${t.RW[1]} · ${shieldsOf(...t.RW)}🛡️</td></tr>`).join("")}</table></div>`:`<p class="muted">Chưa có bài thi nào. Gợi ý: cho con làm đề Movers 1 sau khoảng 2 tuần học đều để có mốc so sánh.</p>`}</section>
+  <section class="card stack"><h3>Kết quả thi thử</h3>${P.tests.length?`<div class="tbl"><table class="forms"><tr><th>Ngày</th><th>Đề</th><th>Listening</th><th>Reading &amp; Writing</th></tr>${P.tests.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${t.L[0]}/${t.L[1]} · ${shieldsOf(...t.L)}🛡️</td><td>${t.RW[0]}/${t.RW[1]} · ${shieldsOf(...t.RW)}🛡️</td></tr>`).join("")}</table></div>`:`<p class="muted">Chưa có bài thi nào. Gợi ý: tuần đầu cho con làm “Starters – Đề chẩn đoán” để tìm lỗ hổng; sau khoảng 2 tuần học đều thì làm đề Movers 1 để có mốc so sánh.</p>`}</section>
   <section class="card stack"><h3>Từ con còn hay quên</h3>${weak.length?`<div class="bank">${weak.map(w=>`<span>${w.em} ${esc(w.w)}</span>`).join("")}</div><p class="small muted">Cô Sunny tự ưu tiên những từ này trong chế độ “Đố từ vựng”.</p>`:`<p class="muted">Chưa có. Danh sách sẽ hiện khi con bấm “Chưa nhớ” hoặc làm sai trong trò chơi.</p>`}</section>
   <section class="card prose"><h3>Ghi chú của giáo viên</h3>
    <p><b>Vì sao trang được thiết kế như vậy.</b> Trẻ 9 đến 10 tuổi nhớ tốt nhất khi học ngắn, lặp lại đúng lúc và có hình ảnh. Mỗi từ đi kèm hình, giọng đọc Anh và một câu ví dụ thật, vì bài thi Movers/Flyers luôn hỏi từ trong ngữ cảnh chứ không hỏi nghĩa đơn lẻ.</p>

@@ -1,5 +1,5 @@
 // Nấm's English Quest: cache the app shell so it works offline.
-const CACHE = "nam-quest-v9";
+const CACHE = "nam-quest-v10";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
