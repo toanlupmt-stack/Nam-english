@@ -126,7 +126,9 @@ main{max-width:980px;margin:12px auto 0;display:grid;gap:18px}
 .ex-row .en{font-weight:800}
 table.forms{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 table.forms td,table.forms th{border:1px solid var(--line);padding:6px 10px;text-align:left}
-.tbl{overflow-x:auto}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl table.forms{min-width:560px}
+.tbl table.forms td,.tbl table.forms th{white-space:nowrap}
 mark{background:rgba(255,194,61,.5);background:color-mix(in srgb,var(--sun) 55%,transparent);color:inherit;border-radius:4px;padding:0 3px}
 
 /* quiz options */
@@ -346,7 +348,7 @@ granddaughter|cháu gái (của ông bà)|👵👧|Grandma has got two granddaug
 basement|tầng hầm|🏠🕳️|Our bikes are in the basement.
 lift|thang máy|🏢↕️|Let's take the lift to the sixth floor.
 towel|khăn tắm|🧖|Dry your hair with this towel.
-shampoo|dầu gội đầu|🧴🛁|I wash my hair with shampoo.
+shampoo|dầu gội đầu (từ Flyers)|🧴🛁|I wash my hair with shampoo.
 seat|chỗ ngồi|💺|Please sit in this seat.
 dream|giấc mơ; mơ|💭|I had a funny dream about a pink elephant.
 wash|rửa, giặt|🧼|Wash your hands before dinner.
@@ -354,6 +356,19 @@ parent|bố hoặc mẹ (phụ huynh)|👨‍👩‍👧|My parents take me to s
 daughter|con gái|👧|Mrs Brown has got one daughter.
 son|con trai|👦|Mr Lee's son is eight years old.
 grandparent|ông hoặc bà|👴👵|I visit my grandparents every Sunday.`)},
+{id:"around",lv:"M",name:"Getting around",vi:"Đi lại, chỉ đường",em:"🚏",words:parseWords(`
+bus stop|điểm dừng xe buýt|🚏|Wait for me at the bus stop.
+near|gần|📍|My school is near the park.
+driver|tài xế, người lái xe|🚖|The bus driver says "Good morning!" to everyone.
+tractor|máy kéo|🚜|The farmer is driving his tractor in the field.
+trip|chuyến đi|🚌🎒|We went on a school trip to the zoo.
+station|nhà ga|🚉|The train leaves the station at nine o'clock.
+drive|lái xe|🚗|My mum drives me to school every day.
+building|tòa nhà|🏬|The library is in a tall white building.
+square|quảng trường|⛲|Let's meet in the square in the town centre.
+funfair|hội chợ vui chơi|🎡|We rode on the big wheel at the funfair.
+opposite|đối diện|🏦↔️🏥|The bank is opposite the hospital.
+straight|thẳng (đi thẳng)|🚶⬆️|Go straight on, then turn left at the cinema.`)},
 {id:"jobs",lv:"F",name:"Jobs",vi:"Nghề nghiệp",em:"👷",words:parseWords(`
 astronaut|phi hành gia|👨‍🚀|An astronaut travels into space.
 dentist|nha sĩ|🦷😁|The dentist looks after your teeth.
@@ -437,6 +452,12 @@ const LESSONS=[
  "Xin phép và nhờ lịch sự: <i>Can I</i> have a towel, please? <i>Could you</i> open the window, please? (could nghe lịch sự hơn can)"],
  ex:[["My cousin can play the piano.","Anh họ con biết chơi đàn piano."],["When I was five, I couldn't swim.","Khi con lên năm, con chưa biết bơi."],["Could you help me, please?","Bạn giúp tớ được không?"]],
  quiz:[["Penguins ___ fly, but they can swim.",["can","can't","could"],1],["When my sister was one, she ___ talk.",["can't","couldn't","doesn't"],1],["___ you open the door, please?",["Could","Did","Are"],0],["Can your grandpa use a computer? Yes, he ___.",["can","could","does"],0]]},
+{id:"doing",lv:"M",title:"Look! He's reading a map!",vi:"Hiện tại tiếp diễn: đang làm gì (tả tranh)",scene:"👀 👴🗺️ &nbsp; 👧🤸",
+ rules:["<mark>am / is / are + động từ -ing</mark> = đang làm (ngay lúc này): I<b>'m reading</b>. She<b>'s riding</b> a bike. They<b>'re playing</b> football.<br>Phủ định: He <b>isn't sleeping</b>. We <b>aren't running</b>.",
+ "Cách thêm <mark>-ing</mark>: read → read<b>ing</b>; ride → rid<b>ing</b> (bỏ e); swim → swi<b>mming</b>, run → ru<b>nning</b>, sit → si<b>tting</b> (gấp đôi chữ cuối).",
+ "Hỏi: <i>What's</i> the girl <i>doing</i>? → She's skipping. <i>Is</i> the man <i>driving</i>? → Yes, he <b>is</b>. / No, he <b>isn't</b>.<br>Bài Nói Movers (tìm điểm khác nhau, kể chuyện theo tranh) dùng cấu trúc này rất nhiều: In picture A the boy <b>is eating</b>, but in picture B he<b>'s drinking</b>."],
+ ex:[["The driver is waiting at the bus stop.","Bác tài xế đang chờ ở điểm dừng xe buýt."],["Look! The children are running in the square.","Nhìn kìa! Các bạn nhỏ đang chạy trong quảng trường."],["What's Grandpa doing? He's reading a map.","Ông đang làm gì thế? Ông đang đọc bản đồ."]],
+ quiz:[["Look! The cat ___ on the roof.",["sleep","is sleeping","are sleeping"],1],["The boys are ___ in the pool.",["swiming","swimming","swim"],1],["What ___ your sister doing? She's dancing.",["is","are","does"],0],["Is the farmer driving his tractor? No, he ___.",["doesn't","aren't","isn't"],2]]},
 {id:"compare",lv:"M",title:"Bigger, the biggest!",vi:"So sánh hơn và so sánh nhất",scene:"🐭 &lt; 🐶 &lt; 🐘",
  rules:["Từ ngắn: thêm <mark>-er</mark> để so sánh hơn, <mark>the …-est</mark> để so sánh nhất. <br>tall → tall<b>er</b> → the tall<b>est</b>; big → big<b>ger</b> → the big<b>gest</b>",
  "Từ dài: dùng <mark>more</mark> / <mark>the most</mark>: beautiful → more beautiful → the most beautiful",
@@ -581,6 +602,43 @@ const TESTS=[
   {q:"Linh's favourite subject is ____ .",ans:["art"]},
   {q:"Yesterday, Linh drew a picture of a ____ .",ans:["dolphin"]}]}],
  writing:{scene:"🏖️ ☀️ 👧🏐 👦🏊 🐶🦴 🍦",task:"Nhìn tranh bãi biển. Viết 2 đến 3 câu tiếng Anh về những gì con thấy (ví dụ: The girl is playing…)."}},
+{id:"movers2",lv:"M",name:"Movers – Đề thi thử 2",time:"khoảng 40 phút",parts:[
+ {skill:"L",title:"Listening 1 – Nghe và chọn tranh đúng",help:"Bấm 🔊 để nghe (nghe được 2 lần). Chọn bức tranh đúng.",type:"pick",items:[
+  {say:"Boy: Mum, where's my train ticket?\nWoman: It's on the table, next to your bag.",q:"Where is the boy's ticket?",opts:["🛏️ on the bed","🍽️ on the table","🎒 in the bag"],a:1},
+  {say:"Girl: What's your uncle's job?\nBoy: He's a farmer. He drives a big tractor every day.",q:"What does the uncle drive?",opts:["🚜 a tractor","🚌 a bus","🚕 a taxi"],a:0},
+  {say:"Man: What's the matter, Kim?\nGirl: I've got an earache. I can't hear very well.",q:"What's the matter with Kim?",opts:["🤕 headache","👂 earache","🤢 stomach-ache"],a:1},
+  {say:"Boy: Where did you go on your school trip?\nGirl: We went to the funfair. It was brilliant!",q:"Where did the girl go on her school trip?",opts:["🏞️ lake","🏥 hospital","🎡 funfair"],a:2},
+  {say:"Girl: Dad, how often do you go swimming?\nMan: Twice a week, on Tuesdays and Fridays.",q:"How often does Dad go swimming?",opts:["1️⃣ once a week","2️⃣ twice a week","🚫 never"],a:1}]},
+ {skill:"L",title:"Listening 2 – Nghe và viết",help:"Nghe rồi viết tên hoặc số. Tên sẽ được đánh vần.",type:"write",items:[
+  {say:"Woman: What's your name?\nBoy: Jack.\nWoman: And what's your family name?\nBoy: Brown. B. R. O. W. N.",q:"Jack's family name: ____",ans:["brown"]},
+  {say:"Woman: How old is your sister, Jack?\nBoy: She's twelve.",q:"Jack's sister is ____ years old.",ans:["12","twelve"]},
+  {say:"Woman: Where do you go after school on Wednesdays?\nBoy: I go to the library with my friends.",q:"On Wednesdays, Jack goes to the ____ .",ans:["library","the library"]},
+  {say:"Woman: Have you got a pet?\nBoy: Yes, a dog. His name's Spot. S. P. O. T.",q:"The dog's name: ____",ans:["spot"]},
+  {say:"Woman: How many children are there in your class?\nBoy: Twenty-six.",q:"Children in Jack's class: ____",ans:["26","twenty-six","twenty six"]}]},
+ {skill:"RW",title:"Reading 1 – Đọc và chọn từ",help:"Đọc định nghĩa, chọn từ đúng trong khung. Có 2 từ thừa.",type:"bank",bank:["🚏 bus stop","🗺️ map","🚜 tractor","🎫 ticket","🧖 towel","🚿 shower","🎡 funfair"],items:[
+  {q:"You wait here when you want to get on a bus.",a:"🚏 bus stop"},
+  {q:"This shows you where the roads and places are.",a:"🗺️ map"},
+  {q:"Farmers often drive this in their fields.",a:"🚜 tractor"},
+  {q:"You need this to go on a train or to see a film at the cinema.",a:"🎫 ticket"},
+  {q:"You dry your body with this after a shower.",a:"🧖 towel"}]},
+ {skill:"RW",title:"Reading 2 – Đọc hội thoại, chọn câu trả lời",help:"Kim nói chuyện với Ben. Chọn câu Ben trả lời hay nhất.",type:"pick",items:[
+  {q:"Kim: Where are you going, Ben?",opts:["To the station. I'm meeting my grandma.","Yes, I am.","It's a red bus."],a:0},
+  {q:"Kim: How is your grandma coming?",opts:["She's sixty.","By train.","She's got a cat."],a:1},
+  {q:"Kim: Can I come with you?",opts:["It's near.","Yes, of course!","No, I don't."],a:1},
+  {q:"Kim: What time is the train coming?",opts:["At half past four.","Twice a week.","In the square."],a:0},
+  {q:"Kim: Shall we buy some flowers for her?",opts:["They're flowers.","I'm buying.","Good idea! She loves flowers."],a:2}]},
+ {skill:"RW",title:"Reading 3 – Đọc truyện, điền từ",help:"Chọn từ đúng cho mỗi chỗ trống. Có 2 từ thừa.",type:"story",
+  text:"Last Saturday, Mai and her parents went on a (1) ____ to the city. They took the train from the (2) ____ near their village. In the city, there was a big (3) ____ with lots of shops and cafes. Mai's dad didn't know the way, so he looked at the (4) ____ . In the afternoon, they went to the (5) ____ and Mai rode on the big wheel!",
+  bank:["trip","station","square","map","funfair","tractor","towel"],items:[{a:"trip"},{a:"station"},{a:"square"},{a:"map"},{a:"funfair"}],
+  extra:{q:"(6) Chọn tên hay nhất cho câu chuyện:",opts:["A day on the farm","Mai's day in the city","Mai's new bike"],a:1}},
+ {skill:"RW",title:"Reading 4 – Đọc và viết (1 đến 3 từ)",help:"Đọc đoạn văn, hoàn thành câu bằng 1, 2 hoặc 3 từ.",type:"read",
+  text:"My name is Tom. My grandparents live on a farm near a big lake. Last summer, I stayed with them for two weeks. Every morning, Grandpa drove his tractor to the fields and I sat next to him. My grandma has got three cows and a lot of chickens. In the evenings, we went fishing on the lake. One day, I caught a really big fish! I want to go back next summer.",
+  items:[{q:"Tom's grandparents live on a farm near a big ____ .",ans:["lake"]},
+  {q:"Tom stayed with his grandparents for ____ .",ans:["two weeks","2 weeks"]},
+  {q:"Every morning, Grandpa drove his ____ to the fields.",ans:["tractor"]},
+  {q:"Tom's grandma has got three ____ .",ans:["cows"]},
+  {q:"In the evenings, they went ____ on the lake.",ans:["fishing"]}]}],
+ writing:{scene:"🚉 🚆 👨‍👧 🎫 🧳 ☔",task:"Nhìn tranh nhà ga. Viết 2 đến 3 câu tiếng Anh về những gì con thấy (ví dụ: The man is holding…)."}},
 {id:"flyers1",lv:"F",name:"Flyers – Đề thi thử 1",time:"khoảng 50 phút",parts:[
  {skill:"L",title:"Listening 1 – Nghe và chọn đáp án",help:"Bấm 🔊 để nghe. Chọn đáp án đúng.",type:"pick",items:[
   {say:"Boy: Have you ever been to the desert, Aunt Sue?\nWoman: Yes, I have. I went to a desert in Egypt last year. It was really hot!",q:"Where has Aunt Sue been?",opts:["🏜️ desert","🏔️ mountains","🌊 ocean"],a:0},
@@ -627,6 +685,7 @@ const LVL={S:["PRE A1 STARTERS","STARTERS","Pre A1 Starters"],M:["A1 MOVERS","MO
 const LSKEY="muc-quest-v1";
 let P=freshP();
 function freshP(){return {v:1,stars:0,words:{},lessons:{},tests:[],days:{},updatedAt:0}}
+function dmy(k){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(k||"");return m?m[3]+"/"+m[2]+"/"+m[1]:(k||"")}
 function todayKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function day(){const k=todayKey();return P.days[k]||(P.days[k]={nw:0,game:0,rev:0,stars:0})}
 function streak(){let n=0;const d=new Date();if(!(P.days[todayKey(d)]||{}).stars)d.setDate(d.getDate()-1);
@@ -1018,6 +1077,10 @@ const SPK_GUIDE={
  S:"Pre A1 Starters Speaking (3-5 minutes). Part 1: describe a simple emoji scene in words (e.g. a living room with a cat 🐱, a ball ⚽, a lamp 💡) and ask him to name things and say where they are. Part 2: two questions about the scene (How many...? What colour...?). Part 3: three personal questions (name, age, favourite food or toy).",
  M:"A1 Movers Speaking (5-7 minutes). Part 1: find the differences - describe Picture A and Picture B with emojis (e.g. A: a park with 2 dogs 🐶🐶 and a sunny sky ☀️; B: a park with 3 dogs and a rainy sky 🌧️) and ask him to say what is different (2-3 differences). Part 2: picture story - show 4 emoji frames, one at a time or all together, say the title and the first sentence, then ask him to continue the story. Part 3: odd one out - give 2 sets of 4 emoji/words and ask which one is different and why. Part 4: three personal questions about his school, weekend and hobbies.",
  F:"A2 Flyers Speaking (7-9 minutes). Part 1: find the differences - you describe your picture, he says how his (described in words) is different. Part 2: information exchange - ask him 4 questions about a person from notes you give him, then answer his questions. Part 3: picture story with 5 emoji frames. Part 4: personal questions about holidays, past experiences and future plans."};
+const SPK_PARENT={
+ S:"Bố mẹ hỏi con theo 3 phần của bài Nói Starters: (1) chỉ và gọi tên đồ vật trong 1 tranh, nói chúng ở đâu; (2) 2 câu hỏi về tranh (How many…? What colour…?); (3) 3 câu về bản thân (tên, tuổi, món ăn hoặc đồ chơi thích nhất).",
+ M:"Bố mẹ hỏi con theo 4 phần của bài Nói Movers: (1) tìm 3 đến 4 điểm khác nhau giữa 2 tranh (In this picture the boy is running, but in this one he's sitting); (2) kể chuyện theo 4 tranh; (3) chọn hình khác loại và nói vì sao (ví dụ 🍎 🍌 🍇 🚗 → “The car, because it isn't a fruit.”); (4) 3 câu hỏi về bản thân (trường học, cuối tuần, sở thích).",
+ F:"Bố mẹ hỏi con theo 4 phần của bài Nói Flyers: (1) tìm điểm khác nhau giữa 2 tranh; (2) hỏi và trả lời thông tin về một người (tên, tuổi, sở thích…); (3) kể chuyện theo 5 tranh; (4) câu hỏi về kỳ nghỉ, việc đã làm và dự định."};
 let SP=null;
 function spPrompt(lv){return `You are Miss Sunny acting as a friendly Cambridge Young Learners speaking examiner for Nấm, a 9-10 year old Vietnamese boy (early A1 Movers level).
 Exam: ${SPK_GUIDE[lv]||SPK_GUIDE.M}
@@ -1034,12 +1097,12 @@ Scoring (like Cambridge shields): 5 = answers in full sentences, extends answers
 function speakSection(t){if(t.quick)return "";const sp=SP&&SP.id===t.id?SP:null;const done=T.speak!=null;
   return `<section class="card stack" id="spk"><span class="eyebrow">Speaking</span><h2>Thi Nói với cô Sunny 🎤</h2>
   <p class="small muted">Cô Sunny đóng vai giám khảo như phòng thi thật: hỏi từng câu, cuối buổi chấm từ 0 đến 5 khiên. Khoảng ${t.lv==="F"?"7 đến 9":t.lv==="S"?"3 đến 5":"5 đến 7"} phút. ${DICT?"Bấm 🎤 rồi nói, bấm lại để dừng.":"Con gõ câu trả lời, hoặc nói to để bố mẹ gõ giúp đúng lời con nói."}</p>
-  ${done?`<div class="row">${shieldHTML(T.speak)}<b>${T.speak}/5 khiên Nói</b>${T.speakBy?`<span class="small muted">(${esc(T.speakBy)})</span>`:""}</div>`:""}
+  ${done?`<div class="row">${shieldHTML(T.speak)}<b>${T.speak}/5 khiên Nói</b>${T.speakBy?`<span class="small muted">(${esc(T.speakBy)})</span>`:""}</div>${T.rec?`<p class="fb ok" id="spTotal">Tổng: ${shieldsOf(...T.rec.L)+shieldsOf(...T.rec.RW)+T.speak}/15 khiên (Nghe ${shieldsOf(...T.rec.L)} + Đọc-Viết ${shieldsOf(...T.rec.RW)} + Nói ${T.speak}). Đã lưu vào Góc phụ huynh.</p>`:`<p class="small muted">Nộp bài thi ở trên để tính tổng 15 khiên.</p>`}`:""}
   ${sp?`<div class="chat" id="spChat"></div>${sp.end?"":`<div class="compose"><textarea class="txt" id="spIn" placeholder="Answer in English… (Enter để gửi)"></textarea>${DICT?`<button class="btn grape" data-act="mic" id="micBtn" aria-label="Nói">🎤</button>`:""}<button class="btn" data-act="sp-send" aria-label="Gửi">➤</button></div>
    <div class="row"><button class="btn ghost" data-act="sp-end">⏹ Kết thúc và chấm</button><span class="small muted">Câu trả lời ${sp.n}/${sp.max}</span></div>`}`:
    `<div class="row"><button class="btn grape" data-act="sp-start" ${SAMPLE?"":"disabled"}>${done?"🔁 Thi nói lại":"🎤 Bắt đầu thi nói"}</button>${SAMPLE?"":`<span class="small muted">${IN_CLAUDE?"Cô Sunny cần đăng nhập Claude để làm giám khảo.":"Cô Sunny cần được kết nối (mục 🔑 trong trang Cô Sunny). Chưa kết nối thì bố mẹ tự chấm ở dưới."}</span>`}</div>`}
   <details class="small"><summary>Bố mẹ tự chấm (khi không dùng cô Sunny)</summary><div class="stack" style="margin-top:8px">
-   <p>Bố mẹ hỏi con: tả 1 bức tranh, tìm 3 điểm khác nhau giữa 2 tranh, kể chuyện theo 4 tranh, 3 câu về bản thân. Rồi chấm:</p>
+   <p>${SPK_PARENT[t.lv]||SPK_PARENT.M} Rồi chấm:</p>
    <ul style="margin:0;padding-left:18px"><li>5: nói cả câu, tự nói thêm ý, ít lỗi</li><li>4: phần lớn nói cả câu, còn vài lỗi</li><li>3: câu ngắn, đôi khi 1 từ, cần gợi ý</li><li>2: chủ yếu 1 từ, cần gợi ý nhiều</li><li>1: nói được rất ít</li></ul>
    <div class="row"><select class="txt" id="spManual" style="width:auto">${[5,4,3,2,1,0].map(n=>`<option value="${n}">${n} khiên</option>`).join("")}</select><button class="btn ghost" data-act="sp-manual">Lưu điểm Nói</button></div></div></details></section>`}
 function keepWriting(){if(!T)return;const w=$("#wr-"+T.test.id);if(w)T.writing=w.value}
@@ -1082,7 +1145,7 @@ function vParents(){const M=lvStats("M"),F=lvStats("F");const learned=Object.key
     <line x1="10" y1="100" x2="340" y2="100" stroke="var(--line)" stroke-width="2"/>
     ${last7.map((d,i)=>{const h=Math.round(d.s/mx*80);const x=18+i*46;return `<rect x="${x}" y="${100-h}" width="30" height="${h}" rx="6" fill="${d.k===todayKey()?"var(--sun)":"var(--sea)"}"/><text x="${x+15}" y="118" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Nunito,sans-serif">${d.lab}</text>${d.s?`<text x="${x+15}" y="${94-h}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" font-family="Nunito,sans-serif">${d.s}</text>`:""}`}).join("")}
    </svg></section>
-  <section class="card stack"><h3>Kết quả thi thử</h3>${P.tests.length?`<div class="tbl"><table class="forms"><tr><th>Ngày</th><th>Đề</th><th>Listening</th><th>Reading &amp; Writing</th><th>Speaking</th><th>Tổng</th></tr>${P.tests.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${t.L[0]}/${t.L[1]} · ${shieldsOf(...t.L)}🛡️</td><td>${t.RW[0]}/${t.RW[1]} · ${shieldsOf(...t.RW)}🛡️</td><td>${t.S?t.S[0]+"🛡️":"–"}</td><td>${shieldsOf(...t.L)+shieldsOf(...t.RW)+(t.S?t.S[0]:0)}/${t.S?15:10}</td></tr>`).join("")}</table></div>`:`<p class="muted">Chưa có bài thi nào. Gợi ý: tuần đầu cho con làm “Starters – Đề chẩn đoán” để tìm lỗ hổng; sau khoảng 2 tuần học đều thì làm đề Movers 1 để có mốc so sánh.</p>`}</section>
+  <section class="card stack"><h3>Kết quả thi thử</h3>${P.tests.some(t=>t.id!=="quick")?`<div class="tbl"><table class="forms"><tr><th>Ngày</th><th>Đề</th><th>Listening</th><th>Reading &amp; Writing</th><th>Speaking</th><th>Tổng</th></tr>${P.tests.filter(t=>t.id!=="quick").slice(-10).reverse().map(t=>`<tr><td>${esc(dmy(t.date))}</td><td>${esc(t.name)}</td><td>${t.L[0]}/${t.L[1]} · ${shieldsOf(...t.L)}🛡️</td><td>${t.RW[0]}/${t.RW[1]} · ${shieldsOf(...t.RW)}🛡️</td><td>${t.S?t.S[0]+"🛡️":"–"}</td><td>${shieldsOf(...t.L)+shieldsOf(...t.RW)+(t.S?t.S[0]:0)}/${t.S?15:10}</td></tr>`).join("")}</table></div><p class="small muted">Kéo ngang bảng nếu màn hình hẹp.</p>`:`<p class="muted">Chưa có bài thi thử nào. Gợi ý: tuần đầu cho con làm “Starters – Đề chẩn đoán” để tìm lỗ hổng; sau khoảng 2 tuần học đều thì làm đề Movers 1 để có mốc so sánh.</p>`}${P.tests.some(t=>t.id==="quick")?`<p class="small"><b>Đề luyện nhanh (10 câu, không tính khiên):</b> ${P.tests.filter(t=>t.id==="quick").slice(-5).reverse().map(t=>`${esc(dmy(t.date))}: ${t.L[0]+t.RW[0]}/${t.L[1]+t.RW[1]}`).join(" · ")}</p>`:""}</section>
   <section class="card stack"><h3>Từ con còn hay quên</h3>${weak.length?`<div class="bank">${weak.map(w=>`<span>${w.em} ${esc(w.w)}</span>`).join("")}</div><p class="small muted">Cô Sunny tự ưu tiên những từ này trong chế độ “Đố từ vựng”.</p>`:`<p class="muted">Chưa có. Danh sách sẽ hiện khi con bấm “Chưa nhớ” hoặc làm sai trong trò chơi.</p>`}</section>
   <section class="card prose"><h3>Ghi chú của giáo viên</h3>
    <p><b>Vì sao trang được thiết kế như vậy.</b> Trẻ 9 đến 10 tuổi nhớ tốt nhất khi học ngắn, lặp lại đúng lúc và có hình ảnh. Mỗi từ đi kèm hình, giọng đọc Anh và một câu ví dụ thật, vì bài thi Movers/Flyers luôn hỏi từ trong ngữ cảnh chứ không hỏi nghĩa đơn lẻ.</p>
