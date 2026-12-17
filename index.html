@@ -706,6 +706,24 @@ function weakWords(){return ALLW.filter(w=>{const r=P.words[w.key];return r&&r.b
 
 /* capabilities */
 let TTS=null,SAMPLE=null,DICT=null;
+/* browser speech recognition (Chrome/Edge/Safari) when Claude dictation is not available */
+function browserDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  const h={p:[],f:[],s:[]};let rec=null;const emit=(k,v)=>h[k].forEach(fn=>{try{fn(v)}catch(e){}});
+  return {browser:true,onPartial:fn=>h.p.push(fn),onFinal:fn=>h.f.push(fn),onState:fn=>h.s.push(fn),
+   start(){return new Promise((res,rej)=>{rec=new SR();rec.lang="en-GB";rec.interimResults=true;rec.continuous=true;let started=false;
+    rec.onstart=()=>{started=true;emit("s",{state:"listening"});res()};
+    rec.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)emit("f",{text:r[0].transcript.trim()});else interim+=r[0].transcript}if(interim)emit("p",{text:interim})};
+    rec.onerror=e=>{const c=(e.error==="not-allowed"||e.error==="service-not-allowed")?"not_granted":e.error;emit("s",{state:"idle"});if(started)micErr({code:c});else rej({code:c})};
+    rec.onend=()=>emit("s",{state:"idle"});
+    try{rec.start()}catch(err){rej(err)}})},
+   stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
+function micErr(e){const c=e&&(e.code||e.error||e.name);
+  if(c==="not_granted"||c==="NotAllowedError")toast("Máy chưa cho trang dùng micro. Bấm biểu tượng 🔒 bên trái địa chỉ trang → Micro (Microphone) → Cho phép (Allow), rồi tải lại trang.");
+  else if(c==="audio-capture"||c==="NotFoundError")toast("Không tìm thấy micro. Kiểm tra micro/tai nghe đã cắm, và Windows: Cài đặt → Quyền riêng tư → Micro → bật cho trình duyệt.");
+  else if(c==="no-speech")toast("Cô chưa nghe thấy gì. Con nói to và gần micro hơn nhé.");
+  else if(c==="network")toast("Nhận giọng nói cần có mạng. Kiểm tra mạng rồi thử lại.");
+  else toast("Micro chưa chạy được. Con gõ câu trả lời, hoặc thử trình duyệt Chrome / Edge nhé.")}
+if(!(window.claude&&window.claude.use))DICT=browserDict();
 /* Cô Sunny ngoài Claude (bản app iPad): dùng khóa API của bố mẹ, khóa chỉ lưu trên máy này */
 const AIM=[["claude-haiku-5-5","Haiku 5.5: nhanh, rẻ nhất (nên dùng)"],["claude-sonnet-5-5","Sonnet 5.5: giỏi hơn, đắt hơn khoảng 20 lần"],["claude-opus-5-5","Opus 5.5: giỏi nhất, đắt nhất"]];
 let AI={key:"",model:"claude-haiku-5-5"};
@@ -740,7 +758,7 @@ async function aiSave(){const k=(($("#aiKey")||{}).value||"").trim();const m=($(
 (async()=>{if(!window.claude||!claude.use)return;
   claude.use("tts").then(t=>{TTS=t}).catch(()=>{});
   claude.use("sample").then(s=>{SAMPLE=s;if(route().v==="tutor")render();else if(route().v==="tests"&&T&&!SP){keepWriting();render()}}).catch(()=>{});
-  claude.use("dictation").then(d=>{DICT=d;if(route().v==="tutor")render()}).catch(()=>{});
+  claude.use("dictation").then(d=>{DICT=d||browserDict();if(route().v==="tutor")render()}).catch(()=>{DICT=browserDict();if(route().v==="tutor")render()});
   try{const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;
     const id=await user.id();if(!id)return;const ref=db.doc("data/users/"+id+"/progress");
     const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r("timeout"),10000))]);
@@ -806,7 +824,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const pick=(a,n)=>shuffle(a).slice(0,n);
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9.:£ ]/g," ").replace(/\s+/g," ").trim().replace(/^(the|a|an) /,"");
 window.addEventListener("error",e=>{try{toast("Lỗi: "+(e.message||"không rõ")+" (chụp màn hình gửi bố mẹ nhé)")}catch(x){}});
-let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200)}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),Math.max(2200,m.length*70))}
 function owl(size=72,bob=false){return `<svg class="owl${bob?" bob":""}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
 <ellipse cx="50" cy="58" rx="36" ry="38" fill="var(--sun)"/><path d="M18 30 L28 12 L38 28Z M82 30 L72 12 L62 28Z" fill="var(--sun)"/>
 <ellipse cx="50" cy="70" rx="22" ry="22" fill="var(--surface)" opacity=".85"/>
@@ -1056,7 +1074,7 @@ function bindDict(){if(DS.bound||!DICT)return;DS.bound=true;
 function toggleMic(){if(!DICT)return;bindDict();const inp=micIn();if(!inp)return;
   if(micOn){DICT.stop().catch(()=>{});return}
   DS.base=inp.value.trim()?inp.value.trim()+" ":"";DS.finals="";DS.on=true;
-  DICT.start().catch(e=>{DS.on=false;const b=$("#micBtn");if(e&&e.code==="not_granted"&&b)b.hidden=true})}
+  DICT.start().catch(e=>{DS.on=false;micOn=false;const b=$("#micBtn");if(b)b.textContent="🎤";micErr(e)})}
 function takeInput(id){const i=$("#"+(id||"chatIn"));const v=i?i.value:"";if(i)i.value="";DS.on=false;DS.base="";DS.finals="";
   if(micOn&&DICT)DICT.stop().catch(()=>{});return v}
 async function gradeWriting(){const t=T.test;const txt=($("#wr-"+t.id)||{}).value||"";T.writing=txt;const out=$("#wr-out");
