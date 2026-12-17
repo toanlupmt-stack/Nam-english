@@ -1143,8 +1143,8 @@ function acctSection(){const learned=Object.keys(P.words).length;
    :`<p class="small muted">Bản iPad / offline lưu tiến độ ngay trên máy này. Để mang tiến độ sang máy khác (hoặc giữa bản iPad và bản web), dùng mã chuyển máy dưới đây.</p>`;
   return `<section class="card stack" id="acct"><h3>🔑 Đăng nhập và chuyển sang máy khác</h3>${st}
   <details ${ACC.open?"open":""}><summary><b>Mã chuyển máy</b> (dùng được trên mọi máy, cả iPad)</summary><div class="stack" style="margin-top:8px">
-   <p class="small"><b>Bước 1, trên máy cũ:</b> bấm “Lấy mã”, rồi “Sao chép” và gửi mã sang máy mới (Zalo, email…), hoặc “Tải tệp”.</p>
-   <div class="row"><button class="btn" data-act="acc-export">Lấy mã</button>${ACC.code?`<button class="btn ghost" data-act="acc-copy">Sao chép</button><button class="btn ghost" data-act="acc-file">Tải tệp</button>`:""}</div>
+   <p class="small"><b>Bước 1, trên máy cũ:</b> bấm “Lấy mã”, rồi “Sao chép” và gửi mã sang máy mới (Zalo, email…)${IN_CLAUDE?"":", hoặc “Tải tệp”"}.</p>
+   <div class="row"><button class="btn" data-act="acc-export">Lấy mã</button>${ACC.code?`<button class="btn ghost" data-act="acc-copy">Sao chép</button>${IN_CLAUDE?"":`<button class="btn ghost" data-act="acc-file">Tải tệp</button>`}`:""}</div>
    ${ACC.code?`<textarea class="txt" id="accOut" readonly rows="3">${esc(ACC.code)}</textarea>`:""}
    <p class="small"><b>Bước 2, trên máy mới:</b> dán mã vào ô dưới rồi bấm “Dùng mã này”. Tiến độ trên máy mới sẽ được thay bằng tiến độ trong mã.</p>
    <textarea class="txt" id="accIn" rows="3" placeholder="Dán mã NAM1:… vào đây"></textarea>
