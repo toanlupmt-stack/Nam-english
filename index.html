@@ -362,12 +362,12 @@ near|gần|📍|My school is near the park.
 driver|tài xế, người lái xe|🚖|The bus driver says "Good morning!" to everyone.
 tractor|máy kéo|🚜|The farmer is driving his tractor in the field.
 trip|chuyến đi|🚌🎒|We went on a school trip to the zoo.
-station|nhà ga|🚉|The train leaves the station at nine o'clock.
+station|nhà ga|🚉|We wait for the train at the station.
 drive|lái xe|🚗|My mum drives me to school every day.
 building|tòa nhà|🏬|The library is in a tall white building.
 square|quảng trường|⛲|Let's meet in the square in the town centre.
-funfair|hội chợ vui chơi|🎡|We rode on the big wheel at the funfair.
-opposite|đối diện|🏦↔️🏥|The bank is opposite the hospital.
+funfair|hội chợ vui chơi|🎡|We went to the funfair on Saturday.
+opposite|đối diện|☕↔️🏥|The café is opposite the hospital.
 straight|thẳng (đi thẳng)|🚶⬆️|Go straight on, then turn left at the cinema.`)},
 {id:"jobs",lv:"F",name:"Jobs",vi:"Nghề nghiệp",em:"👷",words:parseWords(`
 astronaut|phi hành gia|👨‍🚀|An astronaut travels into space.
@@ -628,7 +628,7 @@ const TESTS=[
   {q:"Kim: What time is the train coming?",opts:["At half past four.","Twice a week.","In the square."],a:0},
   {q:"Kim: Shall we buy some flowers for her?",opts:["They're flowers.","I'm buying.","Good idea! She loves flowers."],a:2}]},
  {skill:"RW",title:"Reading 3 – Đọc truyện, điền từ",help:"Chọn từ đúng cho mỗi chỗ trống. Có 2 từ thừa.",type:"story",
-  text:"Last Saturday, Mai and her parents went on a (1) ____ to the city. They took the train from the (2) ____ near their village. In the city, there was a big (3) ____ with lots of shops and cafes. Mai's dad didn't know the way, so he looked at the (4) ____ . In the afternoon, they went to the (5) ____ and Mai rode on the big wheel!",
+  text:"Last Saturday, Mai and her parents went on a (1) ____ to the city. They took the train from the (2) ____ near their village. In the city, there was a big (3) ____ with lots of shops and cafés. Mai's dad didn't know the way, so he looked at the (4) ____ . In the afternoon, they went to the (5) ____ and Mai rode on the big wheel!",
   bank:["trip","station","square","map","funfair","tractor","towel"],items:[{a:"trip"},{a:"station"},{a:"square"},{a:"map"},{a:"funfair"}],
   extra:{q:"(6) Chọn tên hay nhất cho câu chuyện:",opts:["A day on the farm","Mai's day in the city","Mai's new bike"],a:1}},
  {skill:"RW",title:"Reading 4 – Đọc và viết (1 đến 3 từ)",help:"Đọc đoạn văn, hoàn thành câu bằng 1, 2 hoặc 3 từ.",type:"read",
@@ -839,7 +839,7 @@ function vHome(){const d=day();const hr=new Date().getHours();const hi=hr<11?"Go
   const done=m.filter(x=>x.done).length;const M=lvStats("M"),F=lvStats("F");const due=dueWords().length;
   return `<section class="card pop hero">${owl(96,true)}<div class="stack" style="gap:6px">
    <h1>${hi}, Nấm!</h1><p>Cô Sunny đây. Hôm nay mình học trên app khoảng <b>15 đến 20 phút</b> nhé: ít mà đều mỗi ngày là giỏi nhanh nhất.</p>
-   <div class="row" style="margin-top:6px"><a class="btn sun big" href="#words">Bắt đầu học ▶</a><a class="btn ghost" href="#tutor">Nói chuyện với cô 🦉</a></div></div></section>
+   <div class="row" style="margin-top:6px"><a class="btn sun big" href="#words">Bắt đầu học ▶</a><a class="btn ghost" href="#tutor">Nói chuyện với cô 🦉</a></div></div></section>${!Object.keys(P.words).length&&!P.tests.length?`<section class="card stack"><b>Con đã học trên máy khác?</b><p class="small muted">Đăng nhập hoặc dùng mã chuyển máy để lấy lại sao, từ đã thuộc và kết quả thi.</p><a class="btn sun" href="#parents" style="justify-self:start">🔑 Đăng nhập / chuyển máy ▶</a></section>`:""}
   <section class="card mission"><div class="row" style="justify-content:space-between"><h2>Nhiệm vụ hôm nay</h2><span class="chip">${done}/3 ${done===3?"🏆":""}</span></div>
    <ul>${m.map(x=>`<li><span class="tick ${x.done?"done":""}">${x.done?"✓":""}</span><span style="flex:1"><b>${x.t}</b> <span class="muted small">${x.s}</span></span><a class="btn ghost" href="#${x.go}">Làm</a></li>`).join("")}</ul>
    ${due?`<p class="small muted" style="margin-top:8px">Có <b>${due}</b> từ đến hạn ôn. Ôn đúng lúc giúp con nhớ lâu gấp nhiều lần.</p>`:""}</section>
@@ -1131,10 +1131,32 @@ function setSpeak(n,by){keepWriting();T.speak=n;T.speakBy=by;if(T.rec){T.rec.S=[
   const s=$("#spk");if(s)s.scrollIntoView({block:"start"})}
 
 /* ================= PARENTS ================= */
+let ACC={};
+function accEncode(){return "NAM1:"+btoa(unescape(encodeURIComponent(JSON.stringify(P))))}
+function accDecode(s){s=(s||"").replace(/\s+/g,"");if(s.startsWith("NAM1:"))s=s.slice(5);
+  const o=JSON.parse(decodeURIComponent(escape(atob(s))));
+  if(!o||o.v!==1||typeof o.words!=="object"||!Array.isArray(o.tests)||typeof o.days!=="object")throw new Error("bad");
+  o.lessons=o.lessons||{};o.stars=Number(o.stars)||0;return o}
+function acctSection(){const learned=Object.keys(P.words).length;
+  const st=IN_CLAUDE?(DB?`<p class="fb ok">✅ Đã đăng nhập Claude. Tiến độ tự lưu theo tài khoản. Trên máy khác: đăng nhập <b>cùng tài khoản Claude</b> rồi mở đúng link web này là thấy tiến độ cũ.</p>`
+   :`<p class="fb no">Chưa đăng nhập Claude, nên tiến độ chỉ lưu trên trình duyệt này.</p><div class="row"><a class="btn" href="https://claude.ai/login" target="_blank" rel="noopener">Đăng nhập Claude</a><span class="small muted">Đăng nhập xong, quay lại trang này và tải lại trang.</span></div>`)
+   :`<p class="small muted">Bản iPad / offline lưu tiến độ ngay trên máy này. Để mang tiến độ sang máy khác (hoặc giữa bản iPad và bản web), dùng mã chuyển máy dưới đây.</p>`;
+  return `<section class="card stack" id="acct"><h3>🔑 Đăng nhập và chuyển sang máy khác</h3>${st}
+  <details ${ACC.open?"open":""}><summary><b>Mã chuyển máy</b> (dùng được trên mọi máy, cả iPad)</summary><div class="stack" style="margin-top:8px">
+   <p class="small"><b>Bước 1, trên máy cũ:</b> bấm “Lấy mã”, rồi “Sao chép” và gửi mã sang máy mới (Zalo, email…), hoặc “Tải tệp”.</p>
+   <div class="row"><button class="btn" data-act="acc-export">Lấy mã</button>${ACC.code?`<button class="btn ghost" data-act="acc-copy">Sao chép</button><button class="btn ghost" data-act="acc-file">Tải tệp</button>`:""}</div>
+   ${ACC.code?`<textarea class="txt" id="accOut" readonly rows="3">${esc(ACC.code)}</textarea>`:""}
+   <p class="small"><b>Bước 2, trên máy mới:</b> dán mã vào ô dưới rồi bấm “Dùng mã này”. Tiến độ trên máy mới sẽ được thay bằng tiến độ trong mã.</p>
+   <textarea class="txt" id="accIn" rows="3" placeholder="Dán mã NAM1:… vào đây"></textarea>
+   <div class="row"><button class="btn leaf" data-act="acc-import">Dùng mã này</button><label class="btn ghost">📂 Mở tệp<input type="file" id="accFileIn" accept=".txt,text/plain" hidden></label></div>
+   ${ACC.pending?`<div class="fb no stack" style="gap:8px"><span>Mã này có ${ACC.pending.stars} ⭐, ${Object.keys(ACC.pending.words).length} từ, ${ACC.pending.tests.length} bài thi. Máy này đang có ${P.stars} ⭐, ${learned} từ, ${P.tests.length} bài thi.</span><div class="row"><button class="btn coral" data-act="acc-confirm">Đúng, thay tiến độ</button><button class="btn ghost" data-act="acc-cancel">Thôi</button></div></div>`:""}
+  </div></details></section>`}
+function accImport(text){try{ACC.pending=accDecode(text);ACC.open=true;render();const s=$("#acct");if(s)s.scrollIntoView({block:"start"})}catch(e){toast("Mã chưa đúng. Bố mẹ sao chép lại cả đoạn mã bắt đầu bằng NAM1: nhé")}}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="accFileIn"&&e.target.files&&e.target.files[0]){const r=new FileReader();r.onload=()=>accImport(String(r.result));r.readAsText(e.target.files[0])}});
 function vParents(){const M=lvStats("M"),F=lvStats("F");const learned=Object.keys(P.words).length;const days=Object.entries(P.days).filter(([k,v])=>v.stars>0).length;
   const last7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=todayKey(d);return {k,s:(P.days[k]||{}).stars||0,lab:["CN","T2","T3","T4","T5","T6","T7"][d.getDay()]}});const mx=Math.max(5,...last7.map(x=>x.s));
   const weak=weakWords().slice(0,20);
-  return `<section class="stack"><h1>Góc phụ huynh</h1><p class="muted">Tiến độ của Nấm được lưu theo tài khoản Claude của người mở trang (và trên trình duyệt này).</p>
+  return `<section class="stack"><h1>Góc phụ huynh</h1><p class="muted">Tiến độ của Nấm được lưu theo tài khoản Claude của người mở trang (và trên trình duyệt này).</p>${acctSection()}
   <div class="grid tight">
    <div class="card stat"><span class="eyebrow">Ngày đã học</span><b>${days}</b><span class="small muted">chuỗi hiện tại ${streak()} ngày</span></div>
    <div class="card stat"><span class="eyebrow">Từ đã gặp</span><b>${learned}</b><span class="small muted">thuộc chắc: ${M.k+F.k}</span></div>
@@ -1198,6 +1220,14 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
   else if(a==="sp-end")spEnd();
   else if(a==="sp-manual"){const v=Number(($("#spManual")||{}).value);if(v>=0&&v<=5)setSpeak(v,"bố mẹ chấm")}
   else if(a==="ai-save")aiSave();
+  else if(a==="acc-export"){ACC.code=accEncode();ACC.open=true;render();const s=$("#acct");if(s)s.scrollIntoView({block:"start"})}
+  else if(a==="acc-copy"){const t=$("#accOut");const ok=()=>toast("Đã sao chép mã. Dán sang máy mới nhé");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ACC.code).then(ok).catch(()=>{if(t){t.select();try{document.execCommand("copy");ok()}catch(_){toast("Bố mẹ giữ ngón tay vào ô mã để sao chép")}}});
+    else if(t){t.select();try{document.execCommand("copy");ok()}catch(_){toast("Bố mẹ giữ ngón tay vào ô mã để sao chép")}}}
+  else if(a==="acc-file"){try{const b=new Blob([ACC.code],{type:"text/plain"});const u=URL.createObjectURL(b);const l=document.createElement("a");l.href=u;l.download="nam-tien-do-"+todayKey()+".txt";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(e){toast("Máy này không tải tệp được, bố mẹ dùng nút Sao chép nhé")}}
+  else if(a==="acc-import"){accImport(($("#accIn")||{}).value)}
+  else if(a==="acc-confirm"){if(ACC.pending){P=ACC.pending;ACC={};save();render();toast("Xong! Đã lấy lại tiến độ của Nấm trên máy này 🎉")}}
+  else if(a==="acc-cancel"){ACC.pending=null;render()}
   else if(a==="ai-del"){AI.key="";saveAI();useApiKey();toast("Đã xóa khóa khỏi máy này");render()}
   else if(a==="send"){if(!CHAT.busy)sendChat(takeInput())}
   else if(a==="chat-new"){if(CHAT.busy)return;takeInput();stopSpeak();delete CHAT.msgs[CHAT.mode];render()}
