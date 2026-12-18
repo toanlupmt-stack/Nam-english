@@ -1074,7 +1074,9 @@ function bindDict(){if(DS.bound||!DICT)return;DS.bound=true;
 function toggleMic(){if(!DICT)return;bindDict();const inp=micIn();if(!inp)return;
   if(micOn){DICT.stop().catch(()=>{});return}
   DS.base=inp.value.trim()?inp.value.trim()+" ":"";DS.finals="";DS.on=true;
-  DICT.start().catch(e=>{DS.on=false;micOn=false;const b=$("#micBtn");if(b)b.textContent="🎤";micErr(e)})}
+  DICT.start().catch(e=>{DS.on=false;micOn=false;const b=$("#micBtn");if(b)b.textContent="🎤";
+    if(!DICT.browser&&!DS.triedBrowser){DS.triedBrowser=true;const bd=browserDict();if(bd){DICT=bd;DS.bound=false;toast("Đang chuyển sang micro của trình duyệt…");toggleMic();return}}
+    micErr(e)})}
 function takeInput(id){const i=$("#"+(id||"chatIn"));const v=i?i.value:"";if(i)i.value="";DS.on=false;DS.base="";DS.finals="";
   if(micOn&&DICT)DICT.stop().catch(()=>{});return v}
 async function gradeWriting(){const t=T.test;const txt=($("#wr-"+t.id)||{}).value||"";T.writing=txt;const out=$("#wr-out");
