@@ -150,7 +150,8 @@ mark{background:rgba(255,194,61,.5);background:color-mix(in srgb,var(--sun) 55%,
 .tile[disabled]{opacity:.25}
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:480px){.mem{grid-template-columns:repeat(3,1fr)}}
-.mcard{aspect-ratio:1/1;max-width:100%;border-radius:14px;border:2px solid var(--line);background:var(--sea);color:#fff;font-weight:800;cursor:pointer;display:grid;place-items:center;font-size:1rem;padding:4px;box-shadow:0 4px 0 var(--shadow);word-break:break-word}
+.mcard{aspect-ratio:1/1;max-width:100%;border-radius:14px;border:2px solid var(--line);background:var(--sea);color:#fff;font-weight:800;cursor:pointer;display:grid;place-items:center;font-size:1rem;padding:4px;box-shadow:0 4px 0 var(--shadow);word-break:keep-all;overflow-wrap:normal;hyphens:none}
+.mcard.long{font-size:.74rem;letter-spacing:-.2px}
 .mcard.up{background:var(--surface);color:var(--ink)}
 .mcard .back{font-size:2rem;text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .mcard.up .em{font-size:2.2rem}
@@ -186,6 +187,7 @@ textarea.txt{width:100%;min-height:110px;resize:vertical}
 
 /* toast */
 #toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-200%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:20;max-width:90vw;text-align:center}
+body.speaking #app{padding-bottom:84px}
 #stopBtn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:21}
 #toast.show{transform:translateX(-50%) translateY(0)}
 .owl{flex:none}
@@ -251,11 +253,11 @@ scarf|khăn quàng|🧣|I've got a red and white scarf.
 sweater|áo len|👕🧶|Grandma made me a warm sweater.
 glasses|kính mắt|👓|My teacher wears glasses.
 gloves|găng tay|🧤|Put on your gloves. It's snowing!
-pocket|túi áo, túi quần|👖|I've got a sweet in my pocket.`)},
+pocket|túi áo, túi quần (từ Flyers)|👖|I've got a sweet in my pocket.`)},
 {id:"health",lv:"M",name:"Health",vi:"Sức khỏe",em:"🤒",words:parseWords(`
 cold|cảm lạnh|🤧|I've got a cold, so I'm staying at home.
 cough|ho|😷|He's got a bad cough.
-fever|sốt|🤒|She's got a fever. She's very hot.
+fever|sốt (ngoài danh sách Cambridge)|🤒|She's got a fever. She's very hot.
 headache|đau đầu|🤕|I've got a headache. It's too noisy!
 toothache|đau răng|😖🦷|Don't eat too many sweets or you'll get a toothache.
 stomach-ache|đau bụng|🤢|I ate too much cake. Now I've got a stomach-ache.
@@ -277,7 +279,7 @@ cup|cái tách, cốc|☕|Grandpa drinks a cup of tea every morning.
 vegetables|rau củ|🥦|Eat your vegetables! They make you strong.
 pasta|mì Ý|🍝|We had pasta for dinner last night.`)},
 {id:"places",lv:"M",name:"Places in town",vi:"Nơi chốn",em:"🏙️",words:parseWords(`
-bank|ngân hàng|🏦|Dad gets money from the bank.
+bank|ngân hàng (từ Flyers)|🏦|Dad gets money from the bank.
 hospital|bệnh viện|🏥|Doctors and nurses work in a hospital.
 library|thư viện|📚|You can borrow books from the library.
 market|chợ|🏪|We buy fruit at the market.
@@ -288,7 +290,7 @@ sports centre|trung tâm thể thao|🏟️|You can play basketball at the sport
 shopping centre|trung tâm mua sắm|🛍️|The shopping centre has got a lot of shops.
 bus station|bến xe buýt|🚌|The bus station is next to the bank.
 car park|bãi đỗ xe|🅿️|Dad left the car in the car park.
-cafe|quán cà phê|🧁|Let's have a milkshake at the cafe.`)},
+cafe|quán cà phê|🍰☕|Let's have a milkshake at the cafe.`)},
 {id:"world",lv:"M",name:"The world around us",vi:"Thiên nhiên",em:"🌳",words:parseWords(`
 forest|khu rừng|🌲|There are lots of tall trees in the forest.
 island|hòn đảo|🏝️|An island has water all around it.
@@ -305,7 +307,7 @@ grass|cỏ|🌱|Don't walk on the grass!`)},
 {id:"weather",lv:"M",name:"Weather",vi:"Thời tiết",em:"🌦️",words:parseWords(`
 sunny|nắng|☀️|It's sunny. Let's go to the beach!
 cloudy|nhiều mây|☁️|It's cloudy and grey today.
-rainy|mưa|🌧️|Take an umbrella. It's rainy.
+rainy|mưa (ngoài danh sách Cambridge)|🌧️|Take an umbrella. It's rainy.
 windy|có gió|💨|It's windy. Let's fly a kite!
 snow|tuyết|❄️|Children play in the snow in winter.
 rainbow|cầu vồng|🌈|Look! There's a rainbow after the rain.
@@ -313,7 +315,7 @@ weather|thời tiết|🌦️|What's the weather like today?
 hot|nóng|🥵|It's very hot in summer.`)},
 {id:"sports",lv:"M",name:"Sports & hobbies",vi:"Thể thao, sở thích",em:"⚽",words:parseWords(`
 dance|nhảy múa|💃|My sister loves to dance.
-hop|nhảy lò cò|🐇|Can you hop on one leg?
+hop|nhảy lò cò|🦵|Can you hop on one leg?
 skip|nhảy dây|🤸|The girls are skipping in the playground.
 ice skates|giày trượt băng|⛸️|I put on my ice skates.
 sail|đi thuyền buồm|⛵|We sailed a boat on the lake.
@@ -328,10 +330,10 @@ often|thường|🔁|We often play football after school.
 sometimes|thỉnh thoảng|🎲|I sometimes eat pancakes.
 never|không bao giờ|🚫|Penguins never fly.
 yesterday|hôm qua|⏪|Yesterday I went to the library.
-tomorrow|ngày mai|⏩|Tomorrow is Saturday!
+tomorrow|ngày mai (từ Flyers)|⏩|Tomorrow is Saturday!
 weekend|cuối tuần|🎉|What did you do at the weekend?
-once|một lần|1️⃣|I go swimming once a week.
-twice|hai lần|2️⃣|I go to the library twice a week.`)},
+once|một lần (từ Flyers)|1️⃣|I go swimming once a week.
+twice|hai lần (từ Flyers)|2️⃣|I go to the library twice a week.`)},
 {id:"home",lv:"M",name:"Home & family",vi:"Nhà và gia đình",em:"🏠",words:parseWords(`
 upstairs|ở tầng trên|⬆️|My bedroom is upstairs.
 downstairs|ở tầng dưới|⬇️|The kitchen is downstairs.
@@ -359,7 +361,7 @@ grandparent|ông hoặc bà|👴👵|I visit my grandparents every Sunday.`)},
 {id:"around",lv:"M",name:"Getting around",vi:"Đi lại, chỉ đường",em:"🚏",words:parseWords(`
 bus stop|điểm dừng xe buýt|🚏|Wait for me at the bus stop.
 near|gần|📍|My school is near the park.
-driver|tài xế, người lái xe|🚖|The bus driver says "Good morning!" to everyone.
+driver|tài xế, người lái xe|🚌👨|The bus driver says "Good morning!" to everyone.
 tractor|máy kéo|🚜|The farmer is driving his tractor in the field.
 trip|chuyến đi|🚌🎒|We went on a school trip to the zoo.
 station|nhà ga|🚉|We wait for the train at the station.
@@ -369,6 +371,19 @@ square|quảng trường|⛲|Let's meet in the square in the town centre.
 funfair|hội chợ vui chơi|🎡|We went to the funfair on Saturday.
 opposite|đối diện|☕↔️🏥|The café is opposite the hospital.
 straight|thẳng (đi thẳng)|🚶⬆️|Go straight on, then turn left at the cinema.`)},
+{id:"people",lv:"M",name:"People & what they're like",vi:"Con người: nghề và tính cách",em:"🤡",words:parseWords(`
+clown|chú hề|🤡|The clown at the circus has got a big red nose.
+cook|đầu bếp; nấu ăn|👨‍🍳|My dad is a good cook. He cooks noodles on Sundays.
+farmer|nông dân|👨‍🌾|The farmer has got lots of cows and sheep.
+film star|ngôi sao điện ảnh|🎬⭐|The film star smiled at all the people.
+pirate|cướp biển|🏴‍☠️|The pirate has got a parrot on his shoulder.
+pop star|ngôi sao ca nhạc|🎤⭐|The pop star is singing a new song.
+famous|nổi tiếng|🌟📸|She's a famous pop star. Everyone knows her!
+clever|thông minh, giỏi|🦉💡|My sister is very clever. She can answer every question.
+strong|khỏe, mạnh|💪|The farmer is very strong. He can carry two big bags.
+weak|yếu|😓|After my cold, I felt weak and tired.
+quiet|yên lặng|🤫|Please be quiet in the library.
+loud|to, ồn ào|📢|The music at the party is very loud!`)},
 {id:"jobs",lv:"F",name:"Jobs",vi:"Nghề nghiệp",em:"👷",words:parseWords(`
 astronaut|phi hành gia|👨‍🚀|An astronaut travels into space.
 dentist|nha sĩ|🦷😁|The dentist looks after your teeth.
@@ -458,6 +473,12 @@ const LESSONS=[
  "Hỏi: <i>What's</i> the girl <i>doing</i>? → She's skipping. <i>Is</i> the man <i>driving</i>? → Yes, he <b>is</b>. / No, he <b>isn't</b>.<br>Bài Nói Movers (tìm điểm khác nhau, kể chuyện theo tranh) dùng cấu trúc này rất nhiều: In picture A the boy <b>is eating</b>, but in picture B he<b>'s drinking</b>."],
  ex:[["The driver is waiting at the bus stop.","Bác tài xế đang chờ ở điểm dừng xe buýt."],["Look! The children are running in the square.","Nhìn kìa! Các bạn nhỏ đang chạy trong quảng trường."],["What's Grandpa doing? He's reading a map.","Ông đang làm gì thế? Ông đang đọc bản đồ."]],
  quiz:[["Look! The cat ___ on the roof.",["sleep","is sleeping","are sleeping"],1],["The boys are ___ in the pool.",["swiming","swimming","swim"],1],["What ___ your sister doing? She's dancing.",["is","are","does"],0],["Is the farmer driving his tractor? No, he ___.",["doesn't","aren't","isn't"],2]]},
+{id:"why",lv:"M",title:"Why? Because…",vi:"Hỏi lý do với Why, trả lời với Because",scene:"🤔 ❓ ➜ 💡",
+ rules:["Hỏi lý do: <mark>Why</mark> + câu hỏi? <i>Why</i> are you happy? <i>Why</i> did you go to the hospital?",
+ "Trả lời: <mark>Because</mark> + câu đủ (có chủ ngữ và động từ): <b>Because</b> it's my birthday! <b>Because</b> I had a stomach-ache.<br>Nối hai ý trong một câu: I'm wearing a coat <b>because</b> it's cold.",
+ "Bài Nói Movers phần 3 (chọn hình khác loại) cần <b>because</b>: The banana, <b>because</b> it isn't a car. Đừng nói cụt \"Because cold\", hãy nói đủ \"Because it's cold.\""],
+ ex:[["Why is the clown laughing? Because his hat is very funny.","Tại sao chú hề cười? Vì cái mũ của chú rất buồn cười."],["Why are you wearing a scarf? Because it's windy.","Sao con quàng khăn? Vì trời có gió."],["The parrot is different, because it isn't a fish.","Con vẹt khác loại, vì nó không phải là cá."]],
+ quiz:[["___ are you tired? Because I didn't sleep well.",["What","Why","Where"],1],["Why did Tom go to the library? ___ he wanted a book.",["Because","Why","So"],0],["I'm eating a sandwich because I ___ hungry.",["am","is","are"],0],["Why is the man wearing a coat? Chọn câu trả lời đúng:",["Because cold.","Because it's cold.","It cold because."],1]]},
 {id:"compare",lv:"M",title:"Bigger, the biggest!",vi:"So sánh hơn và so sánh nhất",scene:"🐭 &lt; 🐶 &lt; 🐘",
  rules:["Từ ngắn: thêm <mark>-er</mark> để so sánh hơn, <mark>the …-est</mark> để so sánh nhất. <br>tall → tall<b>er</b> → the tall<b>est</b>; big → big<b>ger</b> → the big<b>gest</b>",
  "Từ dài: dùng <mark>more</mark> / <mark>the most</mark>: beautiful → more beautiful → the most beautiful",
@@ -608,7 +629,7 @@ const TESTS=[
   {say:"Girl: What's your uncle's job?\nBoy: He's a farmer. He drives a big tractor every day.",q:"What does the uncle drive?",opts:["🚜 a tractor","🚌 a bus","🚕 a taxi"],a:0},
   {say:"Man: What's the matter, Kim?\nGirl: I've got an earache. I can't hear very well.",q:"What's the matter with Kim?",opts:["🤕 headache","👂 earache","🤢 stomach-ache"],a:1},
   {say:"Boy: Where did you go on your school trip?\nGirl: We went to the funfair. It was brilliant!",q:"Where did the girl go on her school trip?",opts:["🏞️ lake","🏥 hospital","🎡 funfair"],a:2},
-  {say:"Girl: Dad, how often do you go swimming?\nMan: Twice a week, on Tuesdays and Fridays.",q:"How often does Dad go swimming?",opts:["1️⃣ once a week","2️⃣ twice a week","🚫 never"],a:1}]},
+  {say:"Girl: Dad, when do you go swimming?\nMan: On Tuesdays. I go to the sports centre after work.",q:"When does Dad go swimming?",opts:["📅 on Mondays","📅 on Tuesdays","📅 on Sundays"],a:1}]},
  {skill:"L",title:"Listening 2 – Nghe và viết",help:"Nghe rồi viết tên hoặc số. Tên sẽ được đánh vần.",type:"write",items:[
   {say:"Woman: What's your name?\nBoy: Jack.\nWoman: And what's your family name?\nBoy: Brown. B. R. O. W. N.",q:"Jack's family name: ____",ans:["brown"]},
   {say:"Woman: How old is your sister, Jack?\nBoy: She's twelve.",q:"Jack's sister is ____ years old.",ans:["12","twelve"]},
@@ -625,10 +646,10 @@ const TESTS=[
   {q:"Kim: Where are you going, Ben?",opts:["To the station. I'm meeting my grandma.","Yes, I am.","It's a red bus."],a:0},
   {q:"Kim: How is your grandma coming?",opts:["She's sixty.","By train.","She's got a cat."],a:1},
   {q:"Kim: Can I come with you?",opts:["It's near.","Yes, of course!","No, I don't."],a:1},
-  {q:"Kim: What time is the train coming?",opts:["At half past four.","Twice a week.","In the square."],a:0},
+  {q:"Kim: What time is the train coming?",opts:["At half past four.","Every day.","In the square."],a:0},
   {q:"Kim: Shall we buy some flowers for her?",opts:["They're flowers.","I'm buying.","Good idea! She loves flowers."],a:2}]},
  {skill:"RW",title:"Reading 3 – Đọc truyện, điền từ",help:"Chọn từ đúng cho mỗi chỗ trống. Có 2 từ thừa.",type:"story",
-  text:"Last Saturday, Mai and her parents went on a (1) ____ to the city. They took the train from the (2) ____ near their village. In the city, there was a big (3) ____ with lots of shops and cafés. Mai's dad didn't know the way, so he looked at the (4) ____ . In the afternoon, they went to the (5) ____ and Mai rode on the big wheel!",
+  text:"Last Saturday, Mai and her parents went on a (1) ____ to the city. They took the train from the (2) ____ near their village. In the city, there was a big (3) ____ with lots of shops and cafés. Mai's dad didn't know the way, so he looked at the (4) ____ . In the afternoon, they went to the (5) ____ . Mai went on lots of rides and saw a funny clown there!",
   bank:["trip","station","square","map","funfair","tractor","towel"],items:[{a:"trip"},{a:"station"},{a:"square"},{a:"map"},{a:"funfair"}],
   extra:{q:"(6) Chọn tên hay nhất cho câu chuyện:",opts:["A day on the farm","Mai's day in the city","Mai's new bike"],a:1}},
  {skill:"RW",title:"Reading 4 – Đọc và viết (1 đến 3 từ)",help:"Đọc đoạn văn, hoàn thành câu bằng 1, 2 hoặc 3 từ.",type:"read",
@@ -782,7 +803,7 @@ function teacherDeviceVoice(){const vs=enVoices();if(!vs.length)return null;
   if(VS.device){const v=vs.find(x=>x.name===VS.device);if(v)return v}
   const gb=vs.filter(v=>/GB/i.test(v.lang));return gb.find(v=>FEMALE_RE.test(v.name))||vs.find(v=>FEMALE_RE.test(v.name))||gb[0]||vs[0]}
 let speakSeq=0,lastSpeak={t:"",at:0},SPEAKING=false,ttsBound=false;
-function setSpeaking(v){SPEAKING=v;const b=document.getElementById("stopBtn");if(b)b.hidden=!v}
+function setSpeaking(v){SPEAKING=v;const b=document.getElementById("stopBtn");if(b)b.hidden=!v;try{document.body.classList.toggle("speaking",!!v)}catch(e){}}
 function bindTTS(){if(ttsBound||!TTS)return;ttsBound=true;try{TTS.onState(({state})=>setSpeaking(state!=="idle"))}catch(e){}}
 function stopSpeak(){speakSeq++;if(TTS)TTS.stop().catch(()=>{});if("speechSynthesis" in window)speechSynthesis.cancel();setSpeaking(false)}
 function cleanSpeech(t){return t.replace(/\([^)]*\)/g,"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/✅/g,"").trim()}
@@ -889,6 +910,7 @@ function vWords(arg){
     return `<button class="topic" data-go="words-${x.id}"><span class="em">${x.em}</span><b>${x.name}</b><span class="small muted">${x.vi}</span><div class="bar"><i style="width:${pct(k,x.words.length)}%"></i></div><span class="small muted">${k}/${x.words.length} đã thuộc</span></button>`}).join("")}</div></section>`}
 function flashView(){const w=WMAP[FC.list[FC.i]];const t=TOPICS.find(x=>x.id===w.topic);const b=wordBox(w.key);
   return `<section class="stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#words">◀ Chủ đề</a><b>${FC.topic==="review"?"🔁 Ôn tập":t.em+" "+t.name}</b><span class="chip">${FC.i+1}/${FC.list.length}</span></div>
+  ${FC.topic!=="review"&&FC.i===0&&t.words.length>8?`<div class="row small" style="justify-content:center;gap:6px;flex-wrap:wrap"><span class="muted">Học ít thôi:</span>${Array.from({length:Math.ceil(t.words.length/6)},(_,k)=>`<button class="btn ghost" data-act="fc-part" data-part="${k}" aria-pressed="${FC.part===String(k)}">Thẻ ${k*6+1}–${Math.min(t.words.length,k*6+6)}</button>`).join("")}<button class="btn ghost" data-act="fc-part" data-part="all" aria-pressed="${!FC.part||FC.part==="all"}">Cả bộ</button></div>`:""}
   <div class="card pop flash" data-act="flip" role="button" tabindex="0" aria-label="Lật thẻ">
    <div class="pic">${w.em}</div><div class="word">${esc(w.w)}</div>
    ${FC.flip?`<div class="vi">${esc(w.vi)}</div><div class="ex">“${esc(w.ex)}”</div>`:`<div class="muted small">Chạm để xem nghĩa và câu ví dụ</div>`}
@@ -900,7 +922,7 @@ function flashView(){const w=WMAP[FC.list[FC.i]];const t=TOPICS.find(x=>x.id===w
 function fcNext(good){const k=FC.list[FC.i];markWord(k,good);if(FC.i===0)FC.good=0;FC.good=(FC.good||0)+(good?1:0);
   if(FC.i<FC.list.length-1){FC.i++;FC.flip=false;render()}
   else{const known=FC.list.filter(isKnown).length;addStars(Math.max(1,Math.round(known/2)),"Xong bộ thẻ!");
-    $("#app").innerHTML=`<section class="card pop stack" style="text-align:center;justify-items:center">${owl(90,true)}<h2>${FC.good*2>=FC.list.length?"Giỏi lắm, Nấm!":"Cố lên, Nấm!"}</h2><p>Hôm nay con nhớ <b>${FC.good}/${FC.list.length}</b> từ 👏</p><p class="small muted">Đã thuộc chắc: ${known}/${FC.list.length}. Ôn thêm vài ngày nữa để từ lên ★★★ nhé!</p>
+    $("#app").innerHTML=`<section class="card pop stack" style="text-align:center;justify-items:center">${owl(90,true)}<h2>${FC.good*2>=FC.list.length?"Giỏi lắm, Nấm!":"Cố lên, Nấm!"}</h2><p>Hôm nay con nhớ <b>${FC.good}/${FC.list.length}</b> từ 👏</p>${known?`<p class="small muted">Đã thuộc chắc: ${known}/${FC.list.length}. Ôn thêm vài ngày nữa để từ lên ★★★ nhé!</p>`:`<p class="small muted">Ôn lại vào những ngày sau để từ lên ★★★ nhé!</p>`}
     <div class="row" style="justify-content:center"><button class="btn sun" data-act="fc-again">Học lại bộ này</button><a class="btn" href="#games">Chơi game với từ mới 🎮</a><a class="btn ghost" href="#words">Chủ đề khác</a></div></section>`}}
 
 /* ================= GRAMMAR ================= */
@@ -950,12 +972,12 @@ function vSpell(){if(G.i>=G.qs.length)return gameEnd(G.ok,G.qs.length);const w=G
   `<div class="tiles">${tiles.map((t,i)=>`<button class="tile" data-tile="${i}" ${t.used?"disabled":""}>${t.c}</button>`).join("")}</div>
    <div class="row" style="justify-content:center"><button class="btn ghost" data-act="spell-back">⌫ Xóa</button><button class="btn leaf" data-act="spell-check" ${G.typed.length!==w.w.length?"disabled":""}>Kiểm tra</button></div>`}</section>`}
 function spellNext(){if(!G||G.kind!=="spell"||!G.res)return;G.i++;G.typed=[];G.tiles=null;G.res=null;render();try{window.scrollTo(0,0)}catch(e){}}
-function newMem(){const ws=pick(gamePool().filter(w=>w.w.length<=12),6);const cards=shuffle(ws.flatMap(w=>[{k:w.key,face:`<span class="em">${w.em}</span>`},{k:w.key,face:esc(w.w)}])).map(c=>({...c,up:false,got:false}));
+function newMem(){const ws=pick(gamePool().filter(w=>w.w.length<=12),6);const cards=shuffle(ws.flatMap(w=>[{k:w.key,face:`<span class="em">${w.em}</span>`},{k:w.key,face:esc(w.w),long:w.w.length>8}])).map(c=>({...c,up:false,got:false}));
   return {kind:"memory",cards,open:[],moves:0,lock:false}}
 function vMem(){if(G.cards.every(c=>c.got)){const ok=Math.max(0,12-Math.max(0,G.moves-6));return gameEnd(Math.min(6,Math.round(ok/2)),6)}
   return `<section class="card pop stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#games">◀</a><b>🧠 Lật thẻ trí nhớ</b><span class="chip">Lượt: ${G.moves}</span></div>
   <p class="muted small">Lật 2 thẻ. Nếu hình và từ khớp nhau thì được giữ lại. Mỗi lần khớp, cô đọc từ đó cho con nghe.</p>
-  <div class="mem">${G.cards.map((c,i)=>`<button class="mcard ${c.got?"got up":c.up?"up":""}" data-mem="${i}" ${c.got?"disabled":""} aria-label="Thẻ ${i+1}">${c.up||c.got?c.face:`<span class="back">⭐</span>`}</button>`).join("")}</div></section>`}
+  <div class="mem">${G.cards.map((c,i)=>`<button class="mcard ${c.got?"got up":c.up?"up":""}${c.long&&(c.up||c.got)?" long":""}" data-mem="${i}" ${c.got?"disabled":""} aria-label="Thẻ ${i+1}">${c.up||c.got?c.face:`<span class="back">⭐</span>`}</button>`).join("")}</div></section>`}
 
 /* ================= TESTS ================= */
 let T=null;
@@ -1176,7 +1198,7 @@ document.addEventListener("change",e=>{if(e.target&&e.target.id==="accFileIn"&&e
 function vParents(){const M=lvStats("M"),F=lvStats("F");const learned=Object.keys(P.words).length;const days=Object.entries(P.days).filter(([k,v])=>v.stars>0).length;
   const last7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=todayKey(d);return {k,s:(P.days[k]||{}).stars||0,lab:["CN","T2","T3","T4","T5","T6","T7"][d.getDay()]}});const mx=Math.max(5,...last7.map(x=>x.s));
   const weak=weakWords().slice(0,20);
-  return `<section class="stack"><h1>Góc phụ huynh</h1><p class="muted">Tiến độ của Nấm được lưu theo tài khoản Claude của người mở trang (và trên trình duyệt này).</p>${acctSection()}
+  return `<section class="stack"><h1>Góc phụ huynh</h1><p class="muted">${IN_CLAUDE?"Tiến độ của Nấm được lưu theo tài khoản Claude của người mở trang (và trên trình duyệt này).":"Tiến độ lưu trên máy này. Đừng xóa dữ liệu Safari (Lịch sử và dữ liệu trang web)."}</p>${acctSection()}
   <div class="grid tight">
    <div class="card stat"><span class="eyebrow">Ngày đã học</span><b>${days}</b><span class="small muted">chuỗi hiện tại ${streak()} ngày</span></div>
    <div class="card stat"><span class="eyebrow">Từ đã gặp</span><b>${learned}</b><span class="small muted">thuộc chắc: ${M.k+F.k}</span></div>
@@ -1220,6 +1242,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
   const a=d.act;
   if(a==="flip"){FC.flip=!FC.flip;if(FC.flip)speak(WMAP[FC.list[FC.i]].w);render()}
   else if(a==="fc-yes")fcNext(true);else if(a==="fc-no")fcNext(false);
+  else if(a==="fc-part"){const t=TOPICS.find(x=>x.id===FC.topic);const p=d.part;const k=Number(p);FC.list=(p==="all"?t.words:t.words.slice(k*6,k*6+6)).map(w=>w.key);FC.part=p;FC.i=0;FC.flip=false;FC.good=0;render()}
   else if(a==="fc-again"){FC.i=0;FC.flip=false;render()}
   else if(a==="lq-reset"){const id=LQ.__id;LQ={};Object.defineProperty(LQ,"__id",{value:id,enumerable:false});render()}
   else if(a==="hunt-next"){if(!G||G.ans==null)return;G.i++;G.ans=null;render()}
@@ -1229,7 +1252,8 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
     setTimeout(()=>{if(G===g&&G.i===i&&G.res&&route().v==="games")spellNext()},ok?1800:4000)}
   else if(a==="spell-next")spellNext()
   else if(a==="g-again"){const k=G.kind;G=null;G=({hunt:newHunt,spell:newSpell,memory:newMem})[k]();render()}
-  else if(a==="submit-test"){const unanswered=T.test.parts.reduce((n,part,p)=>n+itemsOf(part).filter(({i})=>T.ans[qid(p,i)]==null||T.ans[qid(p,i)]==="").length,0);
+  else if(a==="submit-test"){if(T.test.quick&&!Object.values(T.ans).some(v=>v!=null&&v!=="")){toast("Con chưa làm câu nào. Làm ít nhất 1 câu rồi nộp nhé!");return}
+    const unanswered=T.test.parts.reduce((n,part,p)=>n+itemsOf(part).filter(({i})=>T.ans[qid(p,i)]==null||T.ans[qid(p,i)]==="").length,0);
     if(unanswered&&!T.warned){T.warned=true;toast(`Còn ${unanswered} câu chưa làm. Bấm Nộp bài lần nữa nếu con muốn nộp luôn.`);return}
     const w=$("#wr-"+T.test.id);if(w)T.writing=w.value;T.done=true;const r=tally();
     const rec={id:T.id,name:T.test.name,date:todayKey(),L:r.L,RW:r.RW};if(T.speak!=null&&!T.test.quick)rec.S=[T.speak,5];T.rec=rec;P.tests.push(rec);day().rev+=3;addStars(Math.round((r.L[0]+r.RW[0])/3),"Nộp bài thi");render();window.scrollTo(0,0)}
