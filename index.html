@@ -12,6 +12,7 @@
 <style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
 <title>Nấm's English Quest</title>
+<meta name="claude:search" content="English practice app for a young learner preparing for Cambridge A1 Movers and A2 Flyers: picture flashcards, short grammar lessons, word games, mock tests scored in shields and a chat tutor, with explanations in Vietnamese. Bright sticker-book look with an owl teacher.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
@@ -315,7 +316,7 @@ weather|thời tiết|🌦️|What's the weather like today?
 hot|nóng|🥵|It's very hot in summer.`)},
 {id:"sports",lv:"M",name:"Sports & hobbies",vi:"Thể thao, sở thích",em:"⚽",words:parseWords(`
 dance|nhảy múa|💃|My sister loves to dance.
-hop|nhảy lò cò|🦵|Can you hop on one leg?
+hop|nhảy lò cò|🦵⤴️|Can you hop on one leg?
 skip|nhảy dây|🤸|The girls are skipping in the playground.
 ice skates|giày trượt băng|⛸️|I put on my ice skates.
 sail|đi thuyền buồm|⛵|We sailed a boat on the lake.
@@ -384,6 +385,19 @@ strong|khỏe, mạnh|💪|The farmer is very strong. He can carry two big bags.
 weak|yếu|😓|After my cold, I felt weak and tired.
 quiet|yên lặng|🤫|Please be quiet in the library.
 loud|to, ồn ào|📢|The music at the party is very loud!`)},
+{id:"actions",lv:"M",name:"Action words",vi:"Hành động để kể chuyện",em:"🎬",words:parseWords(`
+carry|mang, vác, bế|🚶📦|Dad carried the big box upstairs.
+drop|làm rơi|🥚💥|Oh no! I dropped an egg on the floor.
+shout|la to, hét|🗣️❗|The boy shouted, "Help!"
+laugh|cười to|😂|We laughed because the clown was funny.
+cry|khóc|😭|The baby cried because she was hungry.
+wait|chờ, đợi|⏳|We waited for the bus in the rain.
+fix|sửa (đồ hỏng)|🛠️|Grandpa fixed my old bike.
+look for|tìm kiếm|🔍|Mum looked for her glasses in the kitchen.
+call|gọi, gọi điện|📞|I called my cousin yesterday evening.
+travel|đi lại, đi du lịch|🌍👣|We travelled to the island by boat.
+plant|trồng cây; cây|👩‍🌾🌷|We planted flowers in the garden.
+invite|mời|💌|Lucy invited all her friends to her party.`)},
 {id:"jobs",lv:"F",name:"Jobs",vi:"Nghề nghiệp",em:"👷",words:parseWords(`
 astronaut|phi hành gia|👨‍🚀|An astronaut travels into space.
 dentist|nha sĩ|🦷😁|The dentist looks after your teeth.
@@ -491,6 +505,12 @@ const LESSONS=[
  "Câu hỏi và phủ định dùng <mark>did</mark> + động từ nguyên mẫu: <i>Did you go</i> to the park? I <i>didn't see</i> the lion."],
  ex:[["I went to the circus yesterday.","Hôm qua con đi xem xiếc."],["We played football at the weekend.","Cuối tuần chúng con chơi bóng đá."],["Did you see the clown? Yes, I did!","Cậu có thấy chú hề không? Có!"]],
  quiz:[["Last Sunday, I ___ to the beach.",["go","went","goed"],1],["She ___ a big pizza yesterday.",["ate","eated","eat"],0],["___ you watch TV last night?",["Do","Did","Was"],1],["We didn't ___ the dolphins.",["saw","seeing","see"],2]]},
+{id:"story",lv:"M",title:"First, he dropped it. Then, he laughed!",vi:"Động từ thêm -ed và cách kể chuyện theo 4 tranh",scene:"1️⃣ 2️⃣ 3️⃣ 4️⃣ 📖",
+ rules:["Kể chuyện đã xảy ra: thêm <mark>-ed</mark> cho mọi người (I, he, they đều giống nhau). wait → wait<b>ed</b>, laugh → laugh<b>ed</b>.<br>Chú ý chính tả: invite → invit<b>ed</b> (có e rồi, chỉ thêm d); drop → dro<b>pped</b> (gấp đôi chữ cuối); carry → carr<b>ied</b>, cry → cr<b>ied</b> (y đổi thành i).",
+ "Đọc đuôi -ed theo 3 cách: <b>/t/</b> laughed, dropped, fixed; <b>/d/</b> called, carried, travelled; <b>/ɪd/</b> chỉ khi trước đó là âm t hoặc d: wait<b>ed</b>, shout<b>ed</b>, plant<b>ed</b>.",
+ "Kể 4 tranh bằng 4 câu, mỗi câu mở đầu bằng một từ nối: <mark>First</mark>, … <mark>Then</mark>, … <mark>After that</mark>, … <mark>In the end</mark>, … Đây là phần 2 của bài Nói Movers."],
+ ex:[["First, Tom carried a big cake to the table.","Đầu tiên, Tom bê một cái bánh to ra bàn."],["Then, he dropped the cake and his sister shouted.","Rồi bạn ấy làm rơi bánh và em gái hét lên."],["In the end, they laughed and made a new cake.","Cuối cùng, hai anh em cười và làm một cái bánh mới."]],
+ quiz:[["Yesterday, my dad ___ my bike.",["fix","fixed","fixing"],1],["Sue ___ the big bag to the car. (carry)",["carryed","carried","carry"],1],["Oh no! I ___ my ice cream. (drop)",["dropped","droped","drop"],0],["First, we planted the flowers. ___, we watered them.",["Because","Then","Why"],1]]},
 {id:"must",lv:"M",title:"You must wear a helmet",vi:"must / have to: phải làm gì",scene:"🚲 ⛑️ ✅",
  rules:["<mark>must</mark> + động từ nguyên mẫu = phải làm (quy định, lời khuyên mạnh): You <b>must</b> wear a helmet.",
  "<mark>have to / has to</mark> cũng là phải: I <b>have to</b> do my homework. He <b>has to</b> go to the dentist.",
@@ -506,9 +526,9 @@ const LESSONS=[
 {id:"often",lv:"M",title:"I always, I never",vi:"Trạng từ tần suất",scene:"💯 🔁 🎲 🚫",
  rules:["Thứ tự từ nhiều đến ít: <mark>always</mark> (luôn) &gt; <mark>often</mark> (thường) &gt; <mark>sometimes</mark> (thỉnh thoảng) &gt; <mark>never</mark> (không bao giờ)",
  "Đặt <b>trước động từ thường</b>: I <b>often</b> play chess. Nhưng <b>sau be</b>: He is <b>always</b> happy.",
- "Hỏi: <i>How often</i> do you…? Trả lời: once a week, twice a month, every day."],
- ex:[["I always have breakfast at seven.","Con luôn ăn sáng lúc bảy giờ."],["My dad is never late.","Bố không bao giờ đến muộn."],["How often do you swim? Twice a week.","Con bơi bao lâu một lần? Hai lần một tuần."]],
- quiz:[["I ___ go to bed at nine. Every night!",["never","always","sometimes"],1],["She ___ late for school.",["is never","never is","never"],0],["___ do you go to the library? Once a week.",["How much","How often","How many"],1],["Choose the right sentence.",["I play often tennis.","I often play tennis.","Often I tennis play."],1]]},
+ "Hỏi: <i>How often</i> do you…? Trả lời: <b>every day</b> (mỗi ngày), <b>every weekend</b> (cuối tuần nào cũng vậy), <b>on Saturdays</b> (vào các ngày thứ 7)."],
+ ex:[["I always have breakfast at seven.","Con luôn ăn sáng lúc bảy giờ."],["My dad is never late.","Bố không bao giờ đến muộn."],["How often do you swim? Every weekend.","Con có hay đi bơi không? Cuối tuần nào cũng đi."]],
+ quiz:[["I ___ go to bed at nine. Every night!",["never","always","sometimes"],1],["She ___ late for school.",["is never","never is","never"],0],["___ do you go to the library? Every Saturday.",["How much","How often","How many"],1],["Choose the right sentence.",["I play often tennis.","I often play tennis.","Often I tennis play."],1]]},
 {id:"who",lv:"M",title:"The man who has got a beard",vi:"who / which / where: người, vật, nơi",scene:"🧔 👉 who &nbsp; 🎒 👉 which &nbsp; 🏫 👉 where",
  rules:["<mark>who</mark> cho người: He's the man <b>who</b> works at the bank.",
  "<mark>which</mark> cho đồ vật, con vật: This is the bag <b>which</b> I bought.",
@@ -660,6 +680,43 @@ const TESTS=[
   {q:"Tom's grandma has got three ____ .",ans:["cows"]},
   {q:"In the evenings, they went ____ on the lake.",ans:["fishing"]}]}],
  writing:{scene:"🚉 🚆 👨‍👧 🎫 🧳 ☔",task:"Nhìn tranh nhà ga. Viết 2 đến 3 câu tiếng Anh về những gì con thấy (ví dụ: The man is holding…)."}},
+{id:"movers3",lv:"M",name:"Movers – Đề thi thử 3",time:"khoảng 40 phút",parts:[
+ {skill:"L",title:"Listening 1 – Nghe và chọn tranh đúng",help:"Bấm 🔊 để nghe (nghe được 2 lần). Chọn bức tranh đúng.",type:"pick",items:[
+  {say:"Girl: Dad, I can't find my scarf. Is it in the car?\nMan: No, Lily. You dropped it in the garden. It's under the tree!",q:"Where is Lily's scarf?",opts:["🛏️ in the bedroom","🌳 in the garden","🚗 in the car"],a:1},
+  {say:"Woman: Did you play football yesterday, Paul?\nBoy: No, it was too wet. I helped my grandpa. We fixed his bike.",q:"What did Paul do yesterday?",opts:["⚽ played football","🚲 fixed a bike","📺 watched TV"],a:1},
+  {say:"Girl: Is that man with the moustache your uncle, Tom?\nBoy: No, that's my teacher. My uncle has got a beard.",q:"What does Tom's uncle look like?",opts:["🧔 He's got a beard.","👓 He's got glasses.","👨 He's got a moustache."],a:0},
+  {say:"Man: You look tired, Jane. Do you want to sit down?\nGirl: I'm not tired, Dad. I'm thirsty! Can I have some water, please?",q:"What's the matter with Jane?",opts:["😴 She's tired.","🥤 She's thirsty.","🍔 She's hungry."],a:1},
+  {say:"Boy: Which animals did you see at the zoo?\nGirl: First, we saw the lions. Then, we saw the penguins and the bears.",q:"Which animals did the girl see first?",opts:["🐧 penguins","🐻 bears","🦁 lions"],a:2}]},
+ {skill:"L",title:"Listening 2 – Nghe và viết",help:"Charlie muốn học nhạc. Nghe rồi viết từ hoặc số. Tên sẽ được đánh vần.",type:"write",items:[
+  {say:"Woman: Hello. What's your name?\nBoy: It's Charlie.\nWoman: And what's your family name?\nBoy: Hill. That's H. I. double L.",q:"Charlie's family name: ____",ans:["hill"]},
+  {say:"Woman: Where do you live, Charlie?\nBoy: At number thirty-four, River Road.",q:"Charlie's house: number ____ , River Road",ans:["34","thirty-four","thirty four"]},
+  {say:"Woman: What do you want to play?\nBoy: My sister plays the piano, but I want to play the guitar.",q:"Charlie wants to play the ____ .",ans:["guitar"]},
+  {say:"Woman: Can you come on Tuesdays?\nBoy: Sorry, I can't. But I can come on Thursdays.",q:"Day of the lesson: ____",ans:["thursday","thursdays","on thursday","on thursdays"]},
+  {say:"Woman: Good! Your teacher's name is Miss Clark. That's C. L. A. R. K.",q:"Teacher: Miss ____",ans:["clark"]}]},
+ {skill:"RW",title:"Reading 1 – Đọc và chọn từ",help:"Đọc định nghĩa, chọn từ đúng trong khung. Có 2 từ thừa.",type:"bank",bank:["🐱 kitten","🧣 scarf","🏥 hospital","🏴‍☠️ pirate","🛌 blanket","🎬 cinema","👨‍🍳 cook"],items:[
+  {q:"This is a baby cat.",a:"🐱 kitten"},
+  {q:"You wear this round your neck when it's cold.",a:"🧣 scarf"},
+  {q:"Doctors and nurses work in this building.",a:"🏥 hospital"},
+  {q:"This person makes lunch or dinner for other people.",a:"👨‍🍳 cook"},
+  {q:"This is on your bed. It keeps you warm at night.",a:"🛌 blanket"}]},
+ {skill:"RW",title:"Reading 2 – Đọc hội thoại, chọn câu trả lời",help:"Daisy gọi điện cho Jack. Chọn câu Jack trả lời hay nhất.",type:"pick",items:[
+  {q:"Daisy: Hello, Jack! What are you doing?",opts:["I'm looking for my kitten.","I'm nine.","I like kittens."],a:0},
+  {q:"Daisy: Oh no! When did you last see it?",opts:["In the kitchen.","This morning, after breakfast.","It's black and white."],a:1},
+  {q:"Daisy: What does it look like?",opts:["It likes milk.","Yes, it does.","It's grey and it's got a white tail."],a:2},
+  {q:"Daisy: Shall I come and help you?",opts:["Yes, please! Thank you.","No, you didn't.","She's my friend."],a:0},
+  {q:"Daisy: Where shall we look first?",opts:["At two o'clock.","Let's look in the garden.","It's my garden."],a:1}]},
+ {skill:"RW",title:"Reading 3 – Đọc truyện, điền từ",help:"Chọn từ đúng cho mỗi chỗ trống. Có 2 từ thừa.",type:"story",
+  text:"Last Saturday, Fred and his sister Sue played on the beach. Sue found an old (1) ____ in a bottle. It showed the beach, three tall trees and a big red X. 'Look! We can find the treasure!' she (2) ____ . They ran to the trees. Behind the biggest tree, there was a small (3) ____ . Fred opened it carefully. Inside, there were two new (4) ____ and a (5) ____ from Grandpa. It said, 'Well done! It's windy today. Let's fly them!'",
+  bank:["map","shouted","box","kites","message","river","dropped"],items:[{a:"map"},{a:"shouted"},{a:"box"},{a:"kites"},{a:"message"}],
+  extra:{q:"(6) Chọn tên hay nhất cho câu chuyện:",opts:["Fred's new school","Treasure on the beach","A cold day in the forest"],a:1}},
+ {skill:"RW",title:"Reading 4 – Đọc và viết (1 đến 3 từ)",help:"Đọc đoạn văn, hoàn thành câu bằng 1, 2 hoặc 3 từ.",type:"read",
+  text:"My name is Vicky. Last Sunday, my aunt moved to a new house and we all helped her. First, Dad carried the chairs upstairs. Then, my cousin Jim and I planted flowers in the garden. After lunch, Mum fixed the shower because there wasn't any hot water. I wanted to help in the kitchen, but I dropped a bowl on the floor! My aunt laughed and said, 'It's OK, I've got six more bowls!' In the evening, we were tired but very happy.",
+  items:[{q:"Vicky's dad carried the ____ upstairs.",ans:["chairs"]},
+  {q:"Vicky and Jim planted ____ in the garden.",ans:["flowers"]},
+  {q:"Vicky's mum fixed the ____ after lunch.",ans:["shower"]},
+  {q:"Vicky dropped a ____ on the kitchen floor.",ans:["bowl"]},
+  {q:"In the evening, everyone was tired but ____ .",ans:["very happy","happy"]}]}],
+ writing:{scene:"🌳 🐱 👧😭 👨‍🚒 👵📞",task:"Nhìn tranh: con mèo ở trên cây. Viết 2 đến 3 câu tiếng Anh về những gì con thấy (ví dụ: The girl is crying because…)."}},
 {id:"flyers1",lv:"F",name:"Flyers – Đề thi thử 1",time:"khoảng 50 phút",parts:[
  {skill:"L",title:"Listening 1 – Nghe và chọn đáp án",help:"Bấm 🔊 để nghe. Chọn đáp án đúng.",type:"pick",items:[
   {say:"Boy: Have you ever been to the desert, Aunt Sue?\nWoman: Yes, I have. I went to a desert in Egypt last year. It was really hot!",q:"Where has Aunt Sue been?",opts:["🏜️ desert","🏔️ mountains","🌊 ocean"],a:0},
@@ -719,10 +776,14 @@ function addStars(n,why){if(n<=0)return;P.stars+=n;day().stars+=n;save();toast("
 function wordBox(k){return (P.words[k]||{b:-1}).b}
 function markWord(k,good){const r=P.words[k]||(P.words[k]={b:0,t:0,first:true});
   if(r.first){day().nw++;delete r.first}else day().rev++;
-  r.b=good?Math.min(5,r.b+1):Math.max(0,r.b-1);r.t=Date.now();save()}
+  /* tối đa +1 sao mỗi ngày cho một từ: ôn 3 lần liền trong một buổi chưa phải là thuộc chắc */
+  if(!good)r.b=Math.max(0,r.b-1);else if(!r.t||daysSince(r.t)>=1)r.b=Math.min(5,r.b+1);
+  r.t=Date.now();save()}
+const REVIEW_DAYS=[1,1,3,7,14,30];
+function daysSince(t){const a=new Date(t),b=new Date();a.setHours(12,0,0,0);b.setHours(12,0,0,0);return Math.round((b-a)/864e5)}
 function isKnown(k){return wordBox(k)>=3}
-function dueWords(){const now=Date.now();return ALLW.filter(w=>{const r=P.words[w.key];if(!r)return false;
-  return r.b<3||now-r.t>Math.pow(2,r.b)*864e5})}
+function dueWords(){return ALLW.filter(w=>{const r=P.words[w.key];if(!r)return false;
+  return daysSince(r.t)>=REVIEW_DAYS[Math.max(0,Math.min(5,r.b))]})}
 function weakWords(){return ALLW.filter(w=>{const r=P.words[w.key];return r&&r.b<=1})}
 
 /* capabilities */
@@ -898,8 +959,9 @@ function island(em,lv,name,a,b,unit,href){return `<a class="island" href="#${hre
 let FC=null;
 function levelSeg(){return `<div class="seg" role="group" aria-label="Cấp độ"><button data-lv="M" aria-pressed="${UI.level==="M"}">Movers</button><button data-lv="F" aria-pressed="${UI.level==="F"}">Flyers</button></div>`}
 function vWords(arg){
-  if(arg==="review"){const list=dueWords();if(!list.length){return `<section class="card stack"><h2>Ôn tập thông minh</h2><p>Chưa có từ nào đến hạn ôn. Học thêm từ mới rồi quay lại nhé! 🌟</p><a class="btn" href="#words">Chọn chủ đề</a></section>`}
+  if(arg==="review"){const list=dueWords();if(!list.length){const any=Object.keys(P.words).some(k=>WMAP[k]);return `<section class="card stack"><h2>Ôn tập thông minh</h2><p>Hôm nay chưa có từ nào đến hạn ôn. ${any?"Từ con vừa học sẽ quay lại vào ngày mai. ":""}Con học thêm từ mới nhé! 🌟</p><div class="row"><a class="btn" href="#words">Chọn chủ đề</a>${any?`<a class="btn ghost" href="#words-extra">Ôn thêm 10 từ đã học</a>`:""}</div></section>`}
     if(!FC||FC.topic!=="review")FC={topic:"review",list:shuffle(list).slice(0,10).map(w=>w.key),i:0,flip:false};return flashView()}
+  if(arg==="extra"){const list=ALLW.filter(w=>P.words[w.key]);if(list.length){if(!FC||FC.topic!=="extra")FC={topic:"extra",list:pick(list,10).map(w=>w.key),i:0,flip:false};return flashView()}}
   const t=TOPICS.find(x=>x.id===arg);
   if(t){if(!FC||FC.topic!==t.id)FC={topic:t.id,list:t.words.map(w=>w.key),i:0,flip:false};return flashView()}
   FC=null;const due=dueWords().length;
@@ -908,9 +970,9 @@ function vWords(arg){
    <a class="card pop row" href="#words-review" style="text-decoration:none;color:inherit"><span style="font-size:2rem">🔁</span><span style="flex:1"><b>Ôn tập thông minh</b><br><span class="small muted">${due} từ đến hạn ôn hôm nay</span></span><span class="btn leaf">Ôn ngay</span></a>
    <div class="grid tight">${TOPICS.filter(x=>x.lv===UI.level).map(x=>{const k=x.words.filter(w=>isKnown(w.key)).length;
     return `<button class="topic" data-go="words-${x.id}"><span class="em">${x.em}</span><b>${x.name}</b><span class="small muted">${x.vi}</span><div class="bar"><i style="width:${pct(k,x.words.length)}%"></i></div><span class="small muted">${k}/${x.words.length} đã thuộc</span></button>`}).join("")}</div></section>`}
-function flashView(){const w=WMAP[FC.list[FC.i]];const t=TOPICS.find(x=>x.id===w.topic);const b=wordBox(w.key);
-  return `<section class="stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#words">◀ Chủ đề</a><b>${FC.topic==="review"?"🔁 Ôn tập":t.em+" "+t.name}</b><span class="chip">${FC.i+1}/${FC.list.length}</span></div>
-  ${FC.topic!=="review"&&FC.i===0&&t.words.length>8?`<div class="row small" style="justify-content:center;gap:6px;flex-wrap:wrap"><span class="muted">Học ít thôi:</span>${Array.from({length:Math.ceil(t.words.length/6)},(_,k)=>`<button class="btn ghost" data-act="fc-part" data-part="${k}" aria-pressed="${FC.part===String(k)}">Thẻ ${k*6+1}–${Math.min(t.words.length,k*6+6)}</button>`).join("")}<button class="btn ghost" data-act="fc-part" data-part="all" aria-pressed="${!FC.part||FC.part==="all"}">Cả bộ</button></div>`:""}
+function flashView(){const mix=FC.topic==="review"||FC.topic==="extra";const w=WMAP[FC.list[FC.i]];const t=TOPICS.find(x=>x.id===w.topic);const b=wordBox(w.key);
+  return `<section class="stack"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><a class="btn ghost" href="#words" style="flex:none">◀ Chủ đề</a><b style="flex:1;min-width:0;text-align:center">${mix?"🔁 Ôn tập":t.em+" "+t.name}</b><span class="chip" style="flex:none">${FC.i+1}/${FC.list.length}</span></div>
+  ${!mix&&FC.i===0&&t.words.length>8?`<div class="row small" style="justify-content:center;gap:6px;flex-wrap:wrap"><span class="muted">Học ít thôi:</span>${Array.from({length:Math.ceil(t.words.length/6)},(_,k)=>`<button class="btn ghost" data-act="fc-part" data-part="${k}" aria-pressed="${FC.part===String(k)}">Thẻ ${k*6+1}–${Math.min(t.words.length,k*6+6)}</button>`).join("")}<button class="btn ghost" data-act="fc-part" data-part="all" aria-pressed="${!FC.part||FC.part==="all"}">Cả bộ</button></div>`:""}
   <div class="card pop flash" data-act="flip" role="button" tabindex="0" aria-label="Lật thẻ">
    <div class="pic">${w.em}</div><div class="word">${esc(w.w)}</div>
    ${FC.flip?`<div class="vi">${esc(w.vi)}</div><div class="ex">“${esc(w.ex)}”</div>`:`<div class="muted small">Chạm để xem nghĩa và câu ví dụ</div>`}
@@ -923,7 +985,10 @@ function fcNext(good){const k=FC.list[FC.i];markWord(k,good);if(FC.i===0)FC.good
   if(FC.i<FC.list.length-1){FC.i++;FC.flip=false;render()}
   else{const known=FC.list.filter(isKnown).length;addStars(Math.max(1,Math.round(known/2)),"Xong bộ thẻ!");
     $("#app").innerHTML=`<section class="card pop stack" style="text-align:center;justify-items:center">${owl(90,true)}<h2>${FC.good*2>=FC.list.length?"Giỏi lắm, Nấm!":"Cố lên, Nấm!"}</h2><p>Hôm nay con nhớ <b>${FC.good}/${FC.list.length}</b> từ 👏</p>${known?`<p class="small muted">Đã thuộc chắc: ${known}/${FC.list.length}. Ôn thêm vài ngày nữa để từ lên ★★★ nhé!</p>`:`<p class="small muted">Ôn lại vào những ngày sau để từ lên ★★★ nhé!</p>`}
-    <div class="row" style="justify-content:center"><button class="btn sun" data-act="fc-again">Học lại bộ này</button><a class="btn" href="#games">Chơi game với từ mới 🎮</a><a class="btn ghost" href="#words">Chủ đề khác</a></div></section>`}}
+    <div class="row" style="justify-content:center">${nextPart()}<button class="btn ${nextPart()?"ghost":"sun"}" data-act="fc-again">Học lại bộ này</button><a class="btn" href="#games">Chơi game với từ mới 🎮</a><a class="btn ghost" href="#words">Chủ đề khác</a></div></section>`}}
+
+function nextPart(){const t=TOPICS.find(x=>x.id===FC.topic);if(!t||FC.part==null||FC.part==="all")return "";const k=Number(FC.part)+1;if(k*6>=t.words.length)return "";
+  return `<button class="btn sun" data-act="fc-part" data-part="${k}">Học tiếp Thẻ ${k*6+1}–${Math.min(t.words.length,k*6+6)} ▶</button>`}
 
 /* ================= GRAMMAR ================= */
 let LQ={};
@@ -944,22 +1009,26 @@ function vGrammar(arg){const l=LESSONS.find(x=>x.id===arg);if(l&&LQ.__id!==l.id)
 let G=null;
 function gamePool(){const seen=ALLW.filter(w=>w.lv===UI.level&&P.words[w.key]);const all=ALLW.filter(w=>w.lv===UI.level);return seen.length>=8?seen:all}
 function vGames(arg){
-  if(!G||G.kind!==arg){if(arg==="hunt")G=newHunt();else if(arg==="spell")G=newSpell();else if(arg==="memory")G=newMem();else G=null}
+  if(!G||G.kind!==arg){if(arg==="hunt")G=newHunt();else if(arg==="spell")G=newSpell();else if(arg==="memory")G=newMem();else if(arg==="odd")G=newOdd();else G=null}
   if(!G)return `<section class="stack"><div class="row" style="justify-content:space-between"><h1>Trò chơi</h1>${levelSeg()}</div><p class="muted">Trò chơi dùng các từ con đã học (hoặc cả bộ từ nếu con chưa học từ nào).</p>
    <div class="grid">
     ${gcard("🔎","Đi tìm từ","Nhìn hình, chọn từ đúng. 10 câu.","hunt")}
     ${gcard("🐝","Spelling Bee","Nghe và ghép chữ cái thành từ. Rất giống phần viết của bài thi.","spell")}
     ${gcard("🧠","Lật thẻ trí nhớ","Tìm cặp hình và từ giống nhau.","memory")}
+    ${gcard("🕵️","Hình nào khác loại?","Chọn hình khác loại rồi nói Because… Giống bài Nói Movers phần 3.","odd")}
    </div></section>`;
-  return ({hunt:vHunt,spell:vSpell,memory:vMem})[G.kind]()}
+  return ({hunt:vHunt,spell:vSpell,memory:vMem,odd:vOdd})[G.kind]()}
 function gcard(em,t,d,k){return `<button class="topic" data-go="games-${k}"><span class="em">${em}</span><b>${t}</b><span class="small muted">${d}</span><span class="btn sun" style="justify-self:start;margin-top:6px">Chơi</span></button>`}
 function gameEnd(ok,total){if(!G.ended){G.ended=true;day().game++;addStars(Math.max(1,Math.round(ok/2)),"Hoàn thành trò chơi")}
   return `<section class="card pop stack" style="text-align:center;justify-items:center">${owl(90,true)}<h2>${ok>=total*0.8?"Xuất sắc!":ok>=total/2?"Làm tốt lắm!":"Cố lên nào!"}</h2><p>Con đúng <b>${ok}/${total}</b>.</p>
    <div class="row" style="justify-content:center"><button class="btn sun" data-act="g-again">Chơi lại</button><a class="btn ghost" href="#games">Trò khác</a></div></section>`}
-function newHunt(){const pool=gamePool();const qs=pick(pool,10).map(w=>({w,opts:shuffle([w,...pick(ALLW.filter(x=>x.key!==w.key&&x.em!==w.em),3)])}));return {kind:"hunt",qs,i:0,ok:0,ans:null}}
+/* từ nhiễu cùng cấp độ, trong đó 2 từ cùng chủ đề */
+function huntOpts(w){const same=ALLW.filter(x=>x.lv===w.lv&&x.key!==w.key&&x.em!==w.em);const near=pick(same.filter(x=>x.topic===w.topic),2);
+  return [...near,...pick(same.filter(x=>x.topic!==w.topic),3-near.length)]}
+function newHunt(){const pool=gamePool();const qs=pick(pool,10).map(w=>({w,opts:shuffle([w,...huntOpts(w)])}));return {kind:"hunt",qs,i:0,ok:0,ans:null}}
 function vHunt(){if(G.i>=G.qs.length)return gameEnd(G.ok,G.qs.length);const q=G.qs[G.i];
   return `<section class="card pop stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#games">◀</a><b>🔎 Đi tìm từ</b><span class="chip">${G.i+1}/10 · ✓${G.ok}</span></div>
-  <div class="bigpic">${q.w.em}</div><p style="text-align:center" class="muted">Đây là gì?</p>
+  <div class="bigpic">${q.w.em}</div><p style="text-align:center" class="muted">Từ nào hợp với hình?</p>
   <div class="opts">${q.opts.map((o,j)=>`<button class="opt ${G.ans!=null?(o.key===q.w.key?"right":j===G.ans?"wrong":""):""}" data-hunt="${j}" ${G.ans!=null?"disabled":""}>${esc(o.w)}</button>`).join("")}</div>
   ${G.ans!=null?`<div class="row" style="justify-content:space-between"><span class="fb ${q.opts[G.ans].key===q.w.key?"ok":"no"}">${q.opts[G.ans].key===q.w.key?"Đúng rồi! ":"Đáp án: "}${esc(q.w.w)} = ${esc(q.w.vi)}</span><button class="btn" data-act="hunt-next">Tiếp ▶</button></div>`:""}</section>`}
 function newSpell(){const pool=gamePool().filter(w=>/^[a-z]{3,9}$/.test(w.w));const qs=pick(pool,8);return {kind:"spell",qs,i:0,ok:0,typed:[],res:null}}
@@ -979,23 +1048,81 @@ function vMem(){if(G.cards.every(c=>c.got)){const ok=Math.max(0,12-Math.max(0,G.
   <p class="muted small">Lật 2 thẻ. Nếu hình và từ khớp nhau thì được giữ lại. Mỗi lần khớp, cô đọc từ đó cho con nghe.</p>
   <div class="mem">${G.cards.map((c,i)=>`<button class="mcard ${c.got?"got up":c.up?"up":""}${c.long&&(c.up||c.got)?" long":""}" data-mem="${i}" ${c.got?"disabled":""} aria-label="Thẻ ${i+1}">${c.up||c.got?c.face:`<span class="back">⭐</span>`}</button>`).join("")}</div></section>`}
 
+/* Odd one out: 4 hình, hình khác loại luôn viết CUỐI; rồi [lý do đúng, 2 lý do sai] */
+const ODD=[
+ ["🦁 lion|🐼 panda|🐅 tiger|🚜 tractor",["it isn't an animal","it's an animal","it lives in the jungle"]],
+ ["🤡 clown|👨‍🌾 farmer|🏴‍☠️ pirate|🍌 banana",["it isn't a person","it's a person","it's very strong"]],
+ ["🧣 scarf|🧥 coat|🧤 gloves|🧀 cheese",["you can't wear it","you wear it on your head","it's made for cold days"]],
+ ["🚌 bus|🚗 car|🚆 train|🐋 whale",["it lives in the sea","it's got a driver","it's very small"]],
+ ["🥛 milk|☕ coffee|🍵 tea|🥪 sandwich",["it isn't a drink","you can drink it","it's an animal"]],
+ ["🍎 apple|🍌 banana|🍇 grapes|🥕 carrot",["it's a vegetable","it's a fruit","it's blue"]],
+ ["🦜 parrot|🐧 penguin|🦆 duck|🐶 dog",["it isn't a bird","it can fly","it's got two legs"]],
+ ["☀️ sunny|💨 windy|☁️ cloudy|🎸 guitar",["it isn't about the weather","it's cold today","you can eat it"]],
+ ["🏥 hospital|📚 library|🎬 cinema|🛌 blanket",["it isn't a building","you can read there","it's a big place"]],
+ ["🦈 shark|🐋 whale|🐬 dolphin|🦘 kangaroo",["it doesn't live in the sea","it can't jump","it lives in the sea"]],
+ ["👁️ eye|👃 nose|👂 ear|⛑️ helmet",["it isn't part of your body","you can see with it","it's part of your face"]],
+ ["🛏️ bed|🛋️ sofa|🚿 shower|⚽ ball",["it's a toy","you can sleep in it","it's bigger than a house"]]];
+function newOdd(){return {kind:"odd",i:0,ok:0,ans:null,why:null,qs:pick(ODD,6).map(([p,why])=>{const a=p.split("|").map(x=>{const k=x.indexOf(" ");return {em:x.slice(0,k),w:x.slice(k+1)}});
+  return {odd:a[3].w,opts:shuffle(a),good:why[0],why:shuffle(why)}})}}
+function vOdd(){if(G.i>=G.qs.length)return gameEnd(G.ok,G.qs.length);const q=G.qs[G.i];const full=`The ${q.odd} is different, because ${q.good}.`;const good=G.why!=null&&q.why[G.why]===q.good;
+  return `<section class="card pop stack"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><a class="btn ghost" href="#games">◀</a><b style="text-align:center">🕵️ Hình nào khác loại?</b><span class="chip" style="flex:none">${G.i+1}/${G.qs.length} · ✓${G.ok}</span></div>
+  <p class="muted">Which one is different?</p>
+  <div class="opts" style="grid-template-columns:1fr 1fr">${q.opts.map((o,j)=>`<button class="opt ${G.ans!=null?(o.w===q.odd?"right":j===G.ans?"wrong":""):""}" data-odd="${j}" ${G.ans!=null?"disabled":""}><span class="em">${o.em}</span>${esc(o.w)}</button>`).join("")}</div>
+  ${G.ans!=null?`<p><b>Why? The ${esc(q.odd)} is different, because…</b></p><div class="opts">${q.why.map((x,j)=>`<button class="opt ${G.why!=null?(x===q.good?"right":j===G.why?"wrong":""):""}" data-oddwhy="${j}" ${G.why!=null?"disabled":""}>${esc(x)}.</button>`).join("")}</div>`:""}
+  ${G.why!=null?`<div class="fb ${good?"ok":"no"}">${good?"Đúng rồi! ":"Câu đúng: "}${esc(full)}</div><p class="small muted">Con đọc to cả câu 2 lần rồi bấm Tiếp nhé.</p><div class="row"><button class="btn grape" data-say="${esc(full)}">🔊 Nghe câu</button><button class="btn" data-act="odd-next">Tiếp ▶</button></div>`:""}</section>`}
+
 /* ================= TESTS ================= */
 let T=null;
+/* Bài làm dở: lưu riêng trên máy này, không nằm trong tiến độ P */
+const DKEY="nam-draft";let DRAFTS={};try{DRAFTS=JSON.parse(localStorage.getItem(DKEY)||"{}")||{}}catch(e){DRAFTS={}}
+function putDrafts(){try{localStorage.setItem(DKEY,JSON.stringify(DRAFTS))}catch(e){}}
+function saveDraft(){if(!T||T.test.quick)return;const {ans,writing,plays,speak,speakBy,done}=T;DRAFTS[T.id]={ans,writing,plays,speak,speakBy,done,date:T.rec?T.rec.date:null,at:Date.now()};putDrafts()}
+function dropDraft(id){delete DRAFTS[id];putDrafts()}
+function findRec(id,date){for(let i=P.tests.length-1;i>=0;i--)if(P.tests[i].id===id&&(!date||P.tests[i].date===date))return P.tests[i];return null}
+function openTest(test){const d=DRAFTS[test.id];const t={id:test.id,test,ans:{},done:false};
+  if(d){Object.assign(t,{ans:d.ans||{},writing:d.writing,plays:d.plays,speak:d.speak,speakBy:d.speakBy});if(d.done){const rec=findRec(test.id,d.date);if(rec){t.done=true;t.rec=rec}else{t.ans={};t.plays={};t.writing="";t.speak=t.speakBy=undefined}}}
+  return t}
+function countDone(t,d){return t.parts.reduce((n,part,p)=>n+itemsOf(part).filter(({i})=>{const v=(d.ans||{})[qid(p,i)];return v!=null&&v!==""}).length,0)}
+function countAll(t){return t.parts.reduce((n,part)=>n+itemsOf(part).length,0)}
+function testBtns(t,last){const d=DRAFTS[t.id];
+  if(d&&!d.done)return `<p class="small fb ok">Con đang làm dở: ${countDone(t,d)}/${countAll(t)} câu</p><div class="row"><button class="btn leaf" data-go="tests-${t.id}">Làm tiếp ▶</button><button class="btn ghost" data-act="test-new" data-id="${t.id}">Làm lại từ đầu</button></div>`;
+  if(d&&d.done&&last)return `<div class="row"><button class="btn ${last.S?"ghost":"grape"}" data-go="tests-${t.id}">${last.S?"Xem lại bài":"🎤 Xem bài và thi Nói"}</button><button class="btn sun" data-act="test-new" data-id="${t.id}" data-sure="1">Làm lại</button></div>`;
+  return `<button class="btn sun" data-go="tests-${t.id}">${last?"Làm lại":"Bắt đầu"}</button>`}
+/* Điểm đề Cambridge làm trên giấy: lưu như một bài thi, id "paper" */
+function paperCard(){const list=P.tests.map((t,i)=>({t,i})).filter(x=>x.t.id==="paper").slice(-3).reverse();
+  const num=(id,v,lab)=>`<input class="txt" id="${id}" type="number" inputmode="numeric" min="0" max="60" value="${v}" aria-label="${lab}" style="width:76px;padding:10px 8px">`;
+  return `<section class="card stack" id="paper"><h3>📄 Ghi điểm đề giấy</h3><p class="small muted">Dành cho bố mẹ: sau khi con làm đề Cambridge trên giấy, ghi số câu đúng ở đây. Điểm sẽ hiện trong Góc phụ huynh.</p>
+  <details><summary>Mở phiếu ghi điểm</summary><div class="stack" style="margin-top:10px">
+   <label class="stack" style="gap:4px"><b>Tên đề</b><input class="txt" id="ppName" maxlength="60" value="Movers – Đề giấy Volume 1"></label>
+   <label class="stack" style="gap:4px"><b>Ngày làm</b><input class="txt" id="ppDate" type="date" value="${todayKey()}"></label>
+   <div class="row"><b style="min-width:78px">Nghe</b>${num("ppL","","Nghe: số câu đúng")}<span>/</span>${num("ppLt",25,"Nghe: tổng số câu")}</div>
+   <div class="row"><b style="min-width:78px">Đọc-Viết</b>${num("ppR","","Đọc-Viết: số câu đúng")}<span>/</span>${num("ppRt",35,"Đọc-Viết: tổng số câu")}</div>
+   <div class="row"><b style="min-width:78px">Nói</b><select class="txt" id="ppS" style="width:auto" aria-label="Khiên Nói"><option value="">chưa chấm</option>${[5,4,3,2,1,0].map(n=>`<option value="${n}">${n} khiên</option>`).join("")}</select></div>
+   <p class="small muted">Đề Movers thật có 25 câu Nghe và 35 câu Đọc-Viết. Khiên app tính là ước lượng (số câu đúng ÷ tổng × 5), không phải thang chấm chính thức.</p>
+   <button class="btn leaf" data-act="paper-save" style="justify-self:start">Lưu điểm</button></div></details>
+  ${list.map(({t,i})=>`<div class="row small" style="justify-content:space-between"><span><b>${esc(t.name)}</b> (${esc(dmy(t.date))}): ${shieldsOf(...t.L)+shieldsOf(...t.RW)+(t.S?t.S[0]:0)}/${t.S?15:10} khiên</span><button class="btn ghost" data-act="paper-del" data-i="${i}">Xóa</button></div>`).join("")}</section>`}
+function paperSave(){const g=id=>($("#"+id)||{}).value;const n=id=>{const v=g(id);return v===""||v==null?NaN:Number(v)};const L=[n("ppL"),n("ppLt")],R=[n("ppR"),n("ppRt")];
+  const bad=([a,b])=>!(Number.isInteger(a)&&Number.isInteger(b)&&b>0&&a>=0&&a<=b);
+  if(bad(L)||bad(R)){toast("Bố mẹ điền số câu đúng của Nghe và Đọc-Viết (không lớn hơn tổng số câu) nhé");return}
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(g("ppDate")||"")?g("ppDate"):todayKey();const rec={id:"paper",name:(g("ppName")||"").trim()||"Đề giấy",date,L,RW:R};
+  const s=g("ppS");if(s!=="")rec.S=[Number(s),5];P.tests.push(rec);save();render();toast("Đã lưu điểm đề giấy vào Góc phụ huynh")}
 function vTests(arg){const test=TESTS.find(x=>x.id===arg);
   if(arg==="quick"){if(!T||T.id!=="quick")T={id:"quick",test:makeQuick(),ans:{},done:false};return testView()}
-  if(test){if(!T||T.id!==test.id){T={id:test.id,test,ans:{},done:false};SP=null}return testView()}
+  if(test){if(!T||T.id!==test.id){T=openTest(test);if(SP&&SP.id!==test.id)SP=null}return testView()}
   T=null;
   return `<section class="stack"><h1>Thi thử kiểu Cambridge</h1>
   <p class="muted">Đề do cô soạn theo đúng cấu trúc từng phần của bài thi Cambridge Young Learners (Listening, Reading &amp; Writing). Kết quả tính bằng <b>khiên 🛡️</b> giống chứng chỉ thật: tối đa 5 khiên mỗi kỹ năng (Nghe, Đọc-Viết, Nói), cả đề tối đa <b>15 khiên</b>. Phần Nói do cô Sunny làm giám khảo.</p>
   <div class="grid">${TESTS.map(t=>{const h=P.tests.filter(x=>x.id===t.id);const last=h[h.length-1];
    return `<div class="card pop stack"><span class="lvl ${t.lv}">${LVL[t.lv][0]}</span><h3>${t.name}</h3><p class="small muted">${t.parts.length} phần + bài viết + thi Nói · ${t.time}</p>
-   ${last?`<p class="small">Lần gần nhất: Nghe ${shieldHTML(shieldsOf(...last.L))}<br>Đọc-Viết ${shieldHTML(shieldsOf(...last.RW))}${last.S?`<br>Nói ${shieldHTML(last.S[0])}`:""}</p>`:""}<button class="btn sun" data-go="tests-${t.id}">${last?"Làm lại":"Bắt đầu"}</button></div>`}).join("")}
+   ${last?`<p class="small">Lần gần nhất: Nghe ${shieldHTML(shieldsOf(...last.L))}<br>Đọc-Viết ${shieldHTML(shieldsOf(...last.RW))}${last.S?`<br>Nói ${shieldHTML(last.S[0])}`:""}</p>`:""}${testBtns(t,last)}</div>`}).join("")}
    <div class="card pop stack"><span class="lvl">LUYỆN NHANH</span><h3>Đề ngẫu nhiên 10 câu</h3><p class="small muted">Mỗi lần một đề mới từ kho từ vựng ${UI.level==="M"?"Movers":"Flyers"}. Khoảng 5 phút.</p>${levelSeg()}<button class="btn" data-go="tests-quick">Tạo đề</button></div></div>
+  ${paperCard()}
   <section class="card prose"><h3>Mẹo làm bài của cô Sunny</h3><ul><li>Listening: đọc câu hỏi <b>trước</b> khi bấm nghe, đoán xem cần nghe từ gì.</li><li>Tên người luôn được đánh vần. Viết đúng chính tả là được điểm.</li><li>Reading: luôn có từ thừa. Gạch bỏ từ đã dùng trong đầu.</li><li>Làm xong, đọc lại một lượt chữ cái đầu và dấu số nhiều -s.</li></ul></section></section>`}
-function makeQuick(){const lv=UI.level;const pool=ALLW.filter(w=>w.lv===lv);
-  const a=pick(pool,6).map(w=>({q:`${w.em}  Đây là gì?`,opts:shuffle([w.w,...pick(pool.filter(x=>x.key!==w.key),2).map(x=>x.w)]),correct:w.w}));
+function makeQuick(){const lv=UI.level;const all=ALLW.filter(w=>w.lv===lv);const seen=all.filter(w=>P.words[w.key]);const pool=seen.length>=10?seen:all;
+  const canDict=w=>/^[a-z]{3,10}$/.test(w.w)&&new RegExp("\\b"+w.w+"\\b","i").test(w.ex);let dict=pick(pool.filter(canDict),4);if(dict.length<4)dict=[...dict,...pick(all.filter(w=>canDict(w)&&!dict.includes(w)),4-dict.length)];
+  const a=pick(pool,6).map(w=>({q:`${w.em}  Từ nào hợp với hình?`,opts:shuffle([w.w,...pick(pool.filter(x=>x.key!==w.key),2).map(x=>x.w)]),correct:w.w}));
   a.forEach(x=>{x.a=x.opts.indexOf(x.correct)});
-  const b=pick(pool.filter(w=>/^[a-z]{3,10}$/.test(w.w)&&new RegExp("\\b"+w.w+"\\b","i").test(w.ex)),4).map(w=>({say:w.ex,q:`Nghe câu và viết từ còn thiếu: “${w.ex.replace(new RegExp("\\b"+w.w+"\\b","i"),"____")}”`,ans:[w.w]}));
+  const b=dict.map(w=>({say:w.ex,q:`Nghe câu và viết từ còn thiếu: “${w.ex.replace(new RegExp("\\b"+w.w+"\\b","i"),"____")}”`,ans:[w.w]}));
   return {id:"quick",lv,name:"Đề luyện nhanh "+(lv==="M"?"Movers":"Flyers"),quick:true,parts:[
    {skill:"RW",title:"Phần A – Nhìn hình, chọn từ",help:"Chọn từ đúng với hình.",type:"pick",items:a},
    {skill:"L",title:"Phần B – Nghe và viết",help:"Bấm 🔊 nghe câu, viết từ còn thiếu.",type:"write",items:b}]}}
@@ -1005,7 +1132,7 @@ function isRight(part,it,v,extra){if(v==null||v==="")return false;
   if(extra||part.type==="pick"||part.type==="cloze")return Number(v)===it.a;
   if(part.type==="bank"||part.type==="story")return v===it.a;
   return it.ans.some(a=>norm(a)===norm(v))}
-function testView(){const t=T.test;let html=`<section class="stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#tests">◀ Danh sách đề</a><span class="lvl ${t.lv}">${LVL[t.lv][1]}</span></div><h1>${esc(t.name)}</h1>`;
+function testView(){const t=T.test;let html=`<section class="stack"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#tests">◀ Danh sách đề</a><span class="lvl ${t.lv}">${LVL[t.lv][1]}</span></div><h1>${esc(t.name)}</h1>${t.quick||T.done?"":`<p class="small muted">Bài tự lưu trên máy này. Con có thể nghỉ rồi quay lại bấm “Làm tiếp”.</p>`}`;
   if(T.done)html+=resultCard();
   t.parts.forEach((part,p)=>{html+=`<section class="card"><div class="part ${part.skill==="RW"?"rw":""}"><div><span class="eyebrow">${part.skill==="L"?"Listening":"Reading &amp; Writing"}</span><h2>${esc(part.title)}</h2><p class="muted small">${esc(part.help)}</p></div>`;
     if(part.bank)html+=`<div class="bank">${part.bank.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`;
@@ -1157,9 +1284,11 @@ async function spAsk(extra){const box=$("#spChat");const ai={role:"assistant",co
   try{const r=await SAMPLE(input,{cache:false,onText:u=>{bubble.textContent=u.text;if(box)box.scrollTop=box.scrollHeight}});
     ai.content=r.text||bubble.textContent;SP.busy=false;
     const m=ai.content.match(/SCORE:\s*([0-5])\s*\/\s*5/i);
-    if(m){const fb=ai.content.replace(/SCORE:[^\n]*\n?/i,"").trim();SP.msgs.push({role:"assistant",content:"Kết quả: "+m[1]+"/5 khiên 🛡️\n"+fb});SP.end=true;setSpeak(Number(m[1]),"cô Sunny chấm");return}
-    bubble.textContent=ai.content;SP.msgs.push(ai);if(route().v==="tests")speak(cleanSpeech(ai.content))}
+    if(m){const fb=ai.content.replace(/SCORE:[^\n]*\n?/i,"").trim();SP.msgs.push({role:"assistant",content:"Kết quả: "+m[1]+"/5 khiên 🛡️\n"+fb});SP.end=true;if(T&&T.id===SP.id)setSpeak(Number(m[1]),"cô Sunny chấm");else saveSpeakAway(SP.id,Number(m[1]));return}
+    bubble.textContent=ai.content;SP.msgs.push(ai);if(route().v==="tests"&&T&&T.id===SP.id){if(!box||!box.isConnected)afterSpeak();speak(cleanSpeech(ai.content))}}
   catch(e){SP.busy=false;bubble.textContent=aiErr(e)}}
+/* con đã rời trang đề khi cô chấm xong: vẫn giữ điểm Nói */
+function saveSpeakAway(id,n){const d=DRAFTS[id]||(DRAFTS[id]={ans:{}});d.speak=n;d.speakBy="cô Sunny chấm";putDrafts();if(d.done){const rec=findRec(id,d.date);if(rec){rec.S=[n,5];save()}}toast("Cô Sunny chấm Nói: "+n+"/5 khiên")}
 function spStart(){if(!SAMPLE||!T)return;keepWriting();stopSpeak();SP={id:T.test.id,msgs:[],n:0,max:T.test.lv==="F"?14:T.test.lv==="S"?7:11,busy:false,end:false};render();
   const s=$("#spk");if(s)s.scrollIntoView({block:"start"});spAsk()}
 function spSend(){if(!SP||SP.busy||SP.end)return;const v=takeInput("spIn").trim();if(!v)return;stopSpeak();
@@ -1169,7 +1298,8 @@ function spSend(){if(!SP||SP.busy||SP.end)return;const v=takeInput("spIn").trim(
 function spEnd(){if(!SP||SP.busy||SP.end)return;stopSpeak();takeInput("spIn");
   if(SP.n<2){toast("Con trả lời thêm vài câu để cô chấm nhé!");return}
   spAsk("(Note from the app: the exam is over now. Do not ask more questions. Give the result in the required SCORE format.)")}
-function setSpeak(n,by){keepWriting();T.speak=n;T.speakBy=by;if(T.rec){T.rec.S=[n,5];save()}addStars(n,"Thi Nói");render();
+function setSpeak(n,by){keepWriting();const prev=T.speak||0;T.speak=n;T.speakBy=by;if(T.rec){if(!P.tests.includes(T.rec))T.rec=findRec(T.id,T.rec.date)||T.rec;T.rec.S=[n,5];save()}saveDraft();
+  if(n>prev)addStars(n-prev,"Thi Nói");else toast("Đã lưu điểm Nói");render();
   const s=$("#spk");if(s)s.scrollIntoView({block:"start"})}
 
 /* ================= PARENTS ================= */
@@ -1209,11 +1339,11 @@ function vParents(){const M=lvStats("M"),F=lvStats("F");const learned=Object.key
     <line x1="10" y1="100" x2="340" y2="100" stroke="var(--line)" stroke-width="2"/>
     ${last7.map((d,i)=>{const h=Math.round(d.s/mx*80);const x=18+i*46;return `<rect x="${x}" y="${100-h}" width="30" height="${h}" rx="6" fill="${d.k===todayKey()?"var(--sun)":"var(--sea)"}"/><text x="${x+15}" y="118" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Nunito,sans-serif">${d.lab}</text>${d.s?`<text x="${x+15}" y="${94-h}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" font-family="Nunito,sans-serif">${d.s}</text>`:""}`}).join("")}
    </svg></section>
-  <section class="card stack"><h3>Kết quả thi thử</h3>${P.tests.some(t=>t.id!=="quick")?`<div class="tbl"><table class="forms"><tr><th>Ngày</th><th>Đề</th><th>Listening</th><th>Reading &amp; Writing</th><th>Speaking</th><th>Tổng</th></tr>${P.tests.filter(t=>t.id!=="quick").slice(-10).reverse().map(t=>`<tr><td>${esc(dmy(t.date))}</td><td>${esc(t.name)}</td><td>${t.L[0]}/${t.L[1]} · ${shieldsOf(...t.L)}🛡️</td><td>${t.RW[0]}/${t.RW[1]} · ${shieldsOf(...t.RW)}🛡️</td><td>${t.S?t.S[0]+"🛡️":"–"}</td><td>${shieldsOf(...t.L)+shieldsOf(...t.RW)+(t.S?t.S[0]:0)}/${t.S?15:10}</td></tr>`).join("")}</table></div><p class="small muted">Kéo ngang bảng nếu màn hình hẹp.</p>`:`<p class="muted">Chưa có bài thi thử nào. Gợi ý: tuần đầu cho con làm “Starters – Đề chẩn đoán” để tìm lỗ hổng; sau khoảng 2 tuần học đều thì làm đề Movers 1 để có mốc so sánh.</p>`}${P.tests.some(t=>t.id==="quick")?`<p class="small"><b>Đề luyện nhanh (10 câu, không tính khiên):</b> ${P.tests.filter(t=>t.id==="quick").slice(-5).reverse().map(t=>`${esc(dmy(t.date))}: ${t.L[0]+t.RW[0]}/${t.L[1]+t.RW[1]}`).join(" · ")}</p>`:""}</section>
+  <section class="card stack"><h3>Kết quả thi thử</h3>${P.tests.some(t=>t.id!=="quick")?`<div class="tbl"><table class="forms"><tr><th>Ngày</th><th>Đề</th><th>Listening</th><th>Reading &amp; Writing</th><th>Speaking</th><th>Tổng</th></tr>${P.tests.filter(t=>t.id!=="quick").reverse().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,10).map(t=>`<tr><td>${esc(dmy(t.date))}</td><td>${esc(t.name)}</td><td>${t.L[0]}/${t.L[1]} · ${shieldsOf(...t.L)}🛡️</td><td>${t.RW[0]}/${t.RW[1]} · ${shieldsOf(...t.RW)}🛡️</td><td>${t.S?t.S[0]+"🛡️":"–"}</td><td>${shieldsOf(...t.L)+shieldsOf(...t.RW)+(t.S?t.S[0]:0)}/${t.S?15:10}</td></tr>`).join("")}</table></div><p class="small muted">Kéo ngang bảng nếu màn hình hẹp.</p>`:`<p class="muted">Chưa có bài thi thử nào. Gợi ý: tuần đầu cho con làm “Starters – Đề chẩn đoán” để tìm lỗ hổng; sau khoảng 2 tuần học đều thì làm đề Movers 1 để có mốc so sánh.</p>`}${P.tests.some(t=>t.id==="quick")?`<p class="small"><b>Đề luyện nhanh (10 câu, không tính khiên):</b> ${P.tests.filter(t=>t.id==="quick").slice(-5).reverse().map(t=>`${esc(dmy(t.date))}: ${t.L[0]+t.RW[0]}/${t.L[1]+t.RW[1]}`).join(" · ")}</p>`:""}</section>
   <section class="card stack"><h3>Từ con còn hay quên</h3>${weak.length?`<div class="bank">${weak.map(w=>`<span>${w.em} ${esc(w.w)}</span>`).join("")}</div><p class="small muted">Cô Sunny tự ưu tiên những từ này trong chế độ “Đố từ vựng”.</p>`:`<p class="muted">Chưa có. Danh sách sẽ hiện khi con bấm “Chưa nhớ” hoặc làm sai trong trò chơi.</p>`}</section>
   <section class="card prose"><h3>Ghi chú của giáo viên</h3>
    <p><b>Vì sao trang được thiết kế như vậy.</b> Trẻ 9 đến 10 tuổi nhớ tốt nhất khi học ngắn, lặp lại đúng lúc và có hình ảnh. Mỗi từ đi kèm hình, giọng đọc Anh và một câu ví dụ thật, vì bài thi Movers/Flyers luôn hỏi từ trong ngữ cảnh chứ không hỏi nghĩa đơn lẻ.</p>
-   <p><b>Ôn tập ngắt quãng.</b> Mỗi lần con bấm “Nhớ rồi”, từ đó lên một bậc (★) và được hẹn ôn lại sau 2, 4, 8, 16 ngày. Từ “Chưa nhớ” quay lại ngay hôm sau. Nhiệm vụ “Ôn 5 từ cũ” mỗi ngày giữ cho từ không bị rơi.</p>
+   <p><b>Ôn tập ngắt quãng.</b> Mỗi lần con bấm “Nhớ rồi”, từ đó lên một bậc (★), nhiều nhất 1 bậc mỗi ngày, và được hẹn ôn lại sau 1, 3, 7, 14, 30 ngày. Từ “Chưa nhớ” quay lại ngay hôm sau. Từ đủ ★★★ mới tính là “thuộc chắc”. Nhiệm vụ “Ôn 5 từ cũ” mỗi ngày giữ cho từ không bị rơi.</p>
    <p><b>Nhịp học theo lộ trình:</b> thứ 2 đến thứ 6 mỗi ngày 40 phút, thứ 7 60 phút, Chủ nhật nghỉ (hè 2027 tăng lên 60 phút/ngày). Trong 40 phút đó, app chiếm khoảng 15 đến 20 phút, phần còn lại dành cho nghe và đọc to (10 phút) và sách giấy (10 phút).</p>
    <ul><li>Thứ 2, 4, 6: trên app học một chủ đề từ vựng mới và chơi một trò chơi.</li><li>Thứ 3, 5: trên app học một bài ngữ pháp và nói chuyện 10 phút với cô Sunny.</li><li>Thứ 7 (60 phút): làm đề luyện nhanh 10 câu. Hai tuần một lần, làm một đề thi thử đầy đủ.</li><li>Chủ nhật: nghỉ, hoặc xem hoạt hình tiếng Anh có phụ đề Anh.</li></ul>
    <p><b>Bố mẹ có thể giúp:</b> khen cụ thể (“Con nói đúng thì quá khứ rồi!”) thay vì chỉ “giỏi lắm”; hỏi con dạy lại bố mẹ 3 từ mới mỗi tối; không sửa lỗi quá nhiều khi con đang nói.</p>
@@ -1222,21 +1352,23 @@ function vParents(){const M=lvStats("M"),F=lvStats("F");const learned=Object.key
   <details class="card"><summary>Xóa tiến độ để bắt đầu lại</summary><p class="small muted" style="margin:8px 0">Thao tác này xóa toàn bộ sao, từ đã học và kết quả thi.</p><button class="btn coral" data-act="reset-ask">Xóa tiến độ</button><span id="resetConfirm"></span></details></section>`}
 
 /* ================= EVENTS ================= */
-document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data-act],[data-say],[data-lv],[data-lq],[data-hunt],[data-tile],[data-mem],[data-ta],[data-mode],[data-suggest],[data-setlv]");if(!el)return;
+document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data-act],[data-say],[data-lv],[data-lq],[data-hunt],[data-odd],[data-oddwhy],[data-tile],[data-mem],[data-ta],[data-mode],[data-suggest],[data-setlv]");if(!el)return;
   const d=el.dataset;
   if(d.setlv){UI.level=d.setlv;return}
-  if(d.say!=null){if(d.tplay!=null&&T&&!T.done){T.plays=T.plays||{};const now=Date.now();if(T.lastPlay&&T.lastPlay.id===d.tplay&&now-T.lastPlay.at<1200)return;T.lastPlay={id:d.tplay,at:now};const n=(T.plays[d.tplay]||0)+1;if(n>2)return;T.plays[d.tplay]=n;speak(d.say);if(n>=2){el.disabled=true;el.textContent="🔊 Đã nghe 2 lần"}else el.textContent="🔊 Nghe lại (còn 1 lần)";return}speak(d.say);return}
+  if(d.say!=null){if(d.tplay!=null&&T&&!T.done){T.plays=T.plays||{};const now=Date.now();if(T.lastPlay&&T.lastPlay.id===d.tplay&&now-T.lastPlay.at<1200)return;T.lastPlay={id:d.tplay,at:now};const n=(T.plays[d.tplay]||0)+1;if(n>2)return;T.plays[d.tplay]=n;saveDraft();speak(d.say);if(n>=2){el.disabled=true;el.textContent="🔊 Đã nghe 2 lần"}else el.textContent="🔊 Nghe lại (còn 1 lần)";return}speak(d.say);return}
   if(d.go){go(d.go);return}
   if(d.lv){UI.level=d.lv;if(T&&T.id==="quick")T=null;render();return}
   if(d.lq){const [id,i,j]=d.lq.split("|");const l=LESSONS.find(x=>x.id===id);LQ[i]=Number(j);
     if(Object.keys(LQ).length===4){const sc=l.quiz.filter((q,k)=>LQ[k]===q[2]).length;const prev=P.lessons[id]||0;P.lessons[id]=Math.max(prev,sc);day().rev+=2;if(sc>prev)addStars(sc-prev,"Bài ngữ pháp");else save()}render();return}
   if(d.hunt!=null){const q=G.qs[G.i];G.ans=Number(d.hunt);const ok=q.opts[G.ans].key===q.w.key;if(ok)G.ok++;try{if(P.words[q.w.key])markWord(q.w.key,ok)}catch(err){}render();setTimeout(()=>{try{speak(q.w.w)}catch(err){}},50);
     const g=G,i=G.i;setTimeout(()=>{if(G===g&&G.i===i&&G.ans!=null&&route().v==="games"){G.i++;G.ans=null;render()}},ok?1800:4000);return}
+  if(d.odd!=null){if(G.ans!=null)return;G.ans=Number(d.odd);render();return}
+  if(d.oddwhy!=null){if(G.why!=null)return;const q=G.qs[G.i];G.why=Number(d.oddwhy);if(q.opts[G.ans].w===q.odd&&q.why[G.why]===q.good)G.ok++;render();setTimeout(()=>{try{speak(`The ${q.odd} is different, because ${q.good}.`)}catch(err){}},50);return}
   if(d.tile!=null){const t=G.tiles[Number(d.tile)];const w=G.qs[G.i];if(t.used||G.typed.length>=w.w.length)return;t.used=true;G.typed.push(t);render();return}
   if(d.mem!=null){if(G.lock)return;const i=Number(d.mem);const c=G.cards[i];if(c.up||c.got)return;c.up=true;G.open.push(i);
     if(G.open.length===2){G.moves++;const [a,b]=G.open.map(x=>G.cards[x]);if(a.k===b.k){a.got=b.got=true;G.open=[];speak(WMAP[a.k].w);render()}
       else{G.lock=true;render();setTimeout(()=>{a.up=b.up=false;G.open=[];G.lock=false;render()},900)}}else render();return}
-  if(d.ta){if(T.done)return;const [id,j]=d.ta.split("|");T.ans[id]=j;el.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));el.classList.add("sel");return}
+  if(d.ta){if(T.done)return;const [id,j]=d.ta.split("|");T.ans[id]=j;saveDraft();el.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));el.classList.add("sel");return}
   if(d.mode){CHAT.mode=d.mode;render();return}
   if(d.suggest){const i=$("#chatIn");if(i){i.value=d.suggest;i.focus()}return}
   const a=d.act;
@@ -1246,18 +1378,22 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
   else if(a==="fc-again"){FC.i=0;FC.flip=false;render()}
   else if(a==="lq-reset"){const id=LQ.__id;LQ={};Object.defineProperty(LQ,"__id",{value:id,enumerable:false});render()}
   else if(a==="hunt-next"){if(!G||G.ans==null)return;G.i++;G.ans=null;render()}
+  else if(a==="odd-next"){if(!G||G.kind!=="odd"||G.why==null)return;stopSpeak();G.i++;G.ans=null;G.why=null;render()}
   else if(a==="spell-back"){const t=G.typed.pop();if(t)t.used=false;render()}
   else if(a==="spell-check"){if(G.res)return;const w=G.qs[G.i];const ok=G.typed.map(t=>t.c).join("")===w.w;G.res=ok?"ok":"no";if(ok)G.ok++;
     try{if(P.words[w.key])markWord(w.key,ok)}catch(err){}render();const g=G,i=G.i;setTimeout(()=>{try{speak(w.w)}catch(err){}},50);
     setTimeout(()=>{if(G===g&&G.i===i&&G.res&&route().v==="games")spellNext()},ok?1800:4000)}
   else if(a==="spell-next")spellNext()
-  else if(a==="g-again"){const k=G.kind;G=null;G=({hunt:newHunt,spell:newSpell,memory:newMem})[k]();render()}
-  else if(a==="submit-test"){if(T.test.quick&&!Object.values(T.ans).some(v=>v!=null&&v!=="")){toast("Con chưa làm câu nào. Làm ít nhất 1 câu rồi nộp nhé!");return}
+  else if(a==="g-again"){const k=G.kind;G=null;G=({hunt:newHunt,spell:newSpell,memory:newMem,odd:newOdd})[k]();render()}
+  else if(a==="submit-test"){if(!Object.values(T.ans).some(v=>v!=null&&v!=="")){toast("Con chưa làm câu nào. Làm ít nhất 1 câu rồi nộp nhé!");return}
     const unanswered=T.test.parts.reduce((n,part,p)=>n+itemsOf(part).filter(({i})=>T.ans[qid(p,i)]==null||T.ans[qid(p,i)]==="").length,0);
     if(unanswered&&!T.warned){T.warned=true;toast(`Còn ${unanswered} câu chưa làm. Bấm Nộp bài lần nữa nếu con muốn nộp luôn.`);return}
     const w=$("#wr-"+T.test.id);if(w)T.writing=w.value;T.done=true;const r=tally();
-    const rec={id:T.id,name:T.test.name,date:todayKey(),L:r.L,RW:r.RW};if(T.speak!=null&&!T.test.quick)rec.S=[T.speak,5];T.rec=rec;P.tests.push(rec);day().rev+=3;addStars(Math.round((r.L[0]+r.RW[0])/3),"Nộp bài thi");render();window.scrollTo(0,0)}
-  else if(a==="retry-test"){const id=T.id;T=null;SP=null;if(id==="quick")T={id:"quick",test:makeQuick(),ans:{},done:false};render();window.scrollTo(0,0)}
+    const rec={id:T.id,name:T.test.name,date:todayKey(),L:r.L,RW:r.RW};if(T.speak!=null&&!T.test.quick)rec.S=[T.speak,5];T.rec=rec;P.tests.push(rec);saveDraft();day().rev+=3;addStars(Math.round((r.L[0]+r.RW[0])/3),"Nộp bài thi");render();window.scrollTo(0,0)}
+  else if(a==="retry-test"){const id=T.id;dropDraft(id);T=null;SP=null;if(id==="quick")T={id:"quick",test:makeQuick(),ans:{},done:false};render();window.scrollTo(0,0)}
+  else if(a==="test-new"){if(!d.sure){el.dataset.sure="1";el.textContent="Xóa bài làm dở? Bấm lần nữa";return}dropDraft(d.id);SP=null;T=null;go("tests-"+d.id)}
+  else if(a==="paper-save")paperSave();
+  else if(a==="paper-del"){if(!d.sure){el.dataset.sure="1";el.textContent="Chắc chắn xóa?";return}const i=Number(d.i);if(P.tests[i]&&P.tests[i].id==="paper"){P.tests.splice(i,1);save();render();toast("Đã xóa")}}
   else if(a==="grade-writing")gradeWriting();
   else if(a==="sp-start")spStart();
   else if(a==="sp-send")spSend();
@@ -1270,7 +1406,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
     else if(t){t.select();try{document.execCommand("copy");ok()}catch(_){toast("Bố mẹ giữ ngón tay vào ô mã để sao chép")}}}
   else if(a==="acc-file"){try{const b=new Blob([ACC.code],{type:"text/plain"});const u=URL.createObjectURL(b);const l=document.createElement("a");l.href=u;l.download="nam-tien-do-"+todayKey()+".txt";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(e){toast("Máy này không tải tệp được, bố mẹ dùng nút Sao chép nhé")}}
   else if(a==="acc-import"){accImport(($("#accIn")||{}).value)}
-  else if(a==="acc-confirm"){if(ACC.pending){P=ACC.pending;ACC={};save();render();toast("Xong! Đã lấy lại tiến độ của Nấm trên máy này 🎉")}}
+  else if(a==="acc-confirm"){if(ACC.pending){P=ACC.pending;ACC={};DRAFTS={};putDrafts();T=null;SP=null;save();render();toast("Xong! Đã lấy lại tiến độ của Nấm trên máy này 🎉")}}
   else if(a==="acc-cancel"){ACC.pending=null;render()}
   else if(a==="ai-del"){AI.key="";saveAI();useApiKey();toast("Đã xóa khóa khỏi máy này");render()}
   else if(a==="send"){if(!CHAT.busy)sendChat(takeInput())}
@@ -1279,18 +1415,19 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-go],[data
   else if(a==="voice-try")speak(TTS?"Hello Nấm! I'm Miss Sunny. Let's learn English together!":"Hello! I'm Miss Sunny. Let's learn English together!")
   else if(a==="mic")toggleMic();
   else if(a==="reset-ask"){$("#resetConfirm").innerHTML=` <button class="btn coral" data-act="reset-yes">Chắc chắn xóa</button>`}
-  else if(a==="reset-yes"){P=freshP();save();toast("Đã xóa tiến độ");render()}
+  else if(a==="reset-yes"){P=freshP();DRAFTS={};putDrafts();T=null;SP=null;save();toast("Đã xóa tiến độ");render()}
 });
 document.addEventListener("keydown",e=>{if(e.target.id==="spIn"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();spSend();return}
   if(e.target.id==="chatIn"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(!CHAT.busy)sendChat(takeInput())}
   if(e.target.dataset&&e.target.dataset.act==="flip"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
-document.addEventListener("input",e=>{const d=e.target.dataset;if(d.tin&&T&&!T.done)T.ans[d.tin]=e.target.value});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.tin&&T&&!T.done){T.ans[d.tin]=e.target.value;saveDraft()}
+  else if(T&&e.target.id==="wr-"+T.test.id){T.writing=e.target.value;saveDraft()}});
 document.addEventListener("change",e=>{const id=e.target.id;
   if(id==="vClaude"){VS.claude=e.target.value;saveVS();speak("Hello! I'm Miss Sunny.");return}
   if(id==="vDevice"){VS.device=e.target.value;saveVS();if(!TTS)speak("Hello! I'm Miss Sunny.");return}
   if(id==="vRate"){VS.rate=Number(e.target.value);saveVS();return}
   if(id==="autoRead"){VS.auto=e.target.checked;saveVS();if(!VS.auto)stopSpeak();return}
-  const d=e.target.dataset;if(d.tsel&&T&&!T.done)T.ans[d.tsel]=e.target.value});
+  const d=e.target.dataset;if(d.tsel&&T&&!T.done){T.ans[d.tsel]=e.target.value;saveDraft()}});
 
 $("#miniOwl").innerHTML=owl(34);
 render();
